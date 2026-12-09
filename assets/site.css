@@ -835,40 +835,6 @@ button {
   margin-top: 1.5rem;
 }
 
-.experiment-note {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 1rem 1.4rem;
-  margin: 1rem 0 0.8rem;
-  padding: 1.2rem 1.4rem;
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--jade);
-  background: rgba(111, 145, 133, 0.08);
-}
-
-.experiment-note strong {
-  color: var(--text);
-  font-family: var(--display);
-  font-size: 1.05rem;
-  font-weight: 600;
-}
-
-.experiment-note p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.82rem;
-  line-height: 1.85;
-}
-
-.experiment-note .experiment-model-list {
-  grid-column: 2;
-  color: var(--bronze);
-  font-family: var(--mono);
-  font-size: 0.64rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
 .variant-comparison {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1174,14 +1140,6 @@ button {
 
   .gallery-grid figure:first-child {
     grid-row: auto;
-  }
-
-  .experiment-note {
-    grid-template-columns: 1fr;
-  }
-
-  .experiment-note .experiment-model-list {
-    grid-column: 1;
   }
 
   .build-notes {

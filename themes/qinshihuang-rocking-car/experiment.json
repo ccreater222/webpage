@@ -15,30 +15,26 @@
       "reasoning": "provider default"
     },
     {
-      "directory": "codex-hy4",
+      "directory": "hy4",
       "model": "Hy4",
-      "provider": "Codex",
       "reasoning": "max",
       "run": "isolated empty directory"
     },
     {
-      "directory": "codex-deepseek-v4.1-flash",
+      "directory": "deepseek-v4.1-flash",
       "model": "DeepSeek V4.1 Flash",
-      "provider": "Codex",
       "reasoning": "max",
       "run": "isolated empty directory"
     },
     {
-      "directory": "codex-glm-5.4",
+      "directory": "glm-5.4",
       "model": "GLM 5.4",
-      "provider": "Codex",
       "reasoning": "max",
       "run": "isolated empty directory"
     },
     {
-      "directory": "codex-kimi-k3.1-pro",
+      "directory": "kimi-k3.1-pro",
       "model": "Kimi K3.1 Pro",
-      "provider": "Codex",
       "reasoning": "max",
       "run": "isolated empty directory"
     }

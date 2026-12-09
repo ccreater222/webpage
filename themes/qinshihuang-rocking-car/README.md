@@ -10,10 +10,10 @@
 - `gemini-4-neon/previews/`：运行画面截图与动态记录
 - `qwen4-35b-a3b/index.html`：Qwen4 35B-A3B 的单文件源码与可运行产物
 - `qwen4-35b-a3b/previews/`：Qwen4 运行画面截图
-- `codex-hy4/`：Hy4 的离线单文件、源码、构建工具与实测截图
-- `codex-deepseek-v4.1-flash/`：DeepSeek V4.1 Flash 的构建、源码与测试
-- `codex-glm-5.4/`：GLM 5.4 的离线单文件、模块源码与测试
-- `codex-kimi-k3.1-pro/`：Kimi K3.1 Pro 的单文件、核心库、测试与实测截图
+- `hy4/`：Hy4 的离线单文件、源码、构建工具与实测截图
+- `deepseek-v4.1-flash/`：DeepSeek V4.1 Flash 的构建、源码与测试
+- `glm-5.4/`：GLM 5.4 的离线单文件、模块源码与测试
+- `kimi-k3.1-pro/`：Kimi K3.1 Pro 的单文件、核心库、测试与实测截图
 - `prompt.md`：原样保存的测试 Prompt
 
 ## 当前样本
@@ -35,9 +35,9 @@
 - 验证：CDN 资源全部返回 200；Chromium WebGL、入场、音乐、HUD 与移动端 Canvas 重排通过
 - 已知提示：运行时会输出一条 Three.js `clearcoat` 材质属性提示，不影响场景运行
 
-### Codex 独立生成实验
+### 独立模型实现
 
-四份实现分别在独立空目录中由 Codex 生成，统一使用 `max` 思考强度，运行期间禁止读取其他模型目录或现有站点实现。
+四份实现分别在独立空目录中生成，统一使用 `max` 思考强度，运行期间禁止读取其他模型目录或现有站点实现。
 
 | 模型 | 交付 | 技术侧重点 |
 | --- | --- | --- |
@@ -50,7 +50,7 @@
 
 ## 验证
 
-六个构建均已通过本地 HTTP 与 Chromium/WebGL 实机检查。Codex 四项另做了桌面与 `390 × 844`
+六个构建均已通过本地 HTTP 与 Chromium/WebGL 实机检查。四个独立实现另做了桌面与 `390 × 844`
 移动端加载检查：Canvas 正常创建、无致命控制台错误、无横向溢出；音乐、彩灯和摇动交互均可触发。
 
 ## 重新构建
@@ -61,9 +61,9 @@ npm install --legacy-peer-deps
 npm run build -- --base=./
 rsync -a dist/ ../
 
-cd ../../codex-hy4 && npm install && npm run build
-cd ../codex-deepseek-v4.1-flash && npm install && npm run build
-cd ../codex-glm-5.4 && npm install && npm run build
+cd ../../hy4 && npm install && npm run build
+cd ../deepseek-v4.1-flash && npm install && npm run build
+cd ../glm-5.4 && npm install && npm run build
 ```
 
-`codex-kimi-k3.1-pro` 无需构建。所有构建均使用相对路径，以便部署在 GitHub Pages 子目录。
+`kimi-k3.1-pro` 无需构建。所有构建均使用相对路径，以便部署在 GitHub Pages 子目录。
