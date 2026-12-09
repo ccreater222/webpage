@@ -13,6 +13,7 @@
 ## 当前样本
 
 - 模型：Gemini 4 Neon（AI Studio 导出）
+- Prompt 来源：[X / @UFO2002616](https://x.com/UFO2002616/status/2128656455888949491)
 - 技术栈：React 19、TypeScript、Three.js r187、Vite 8、Web Audio
 - 验证：TypeScript 类型检查通过；4 个运动学测试通过；生产构建通过；Chromium WebGL 实机加载通过
 - 已知提示：运行时会输出一条 `PCFSoftShadowMap` 已弃用的 Three.js warning，自动回退至 `PCFShadowMap`，不影响场景运行

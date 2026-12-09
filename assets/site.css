@@ -708,6 +708,27 @@ button {
   text-transform: uppercase;
 }
 
+.prompt-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.prompt-source {
+  color: #645847;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(100, 88, 71, 0.4);
+  text-underline-offset: 0.2em;
+}
+
+.prompt-source:hover {
+  color: var(--cinnabar);
+  text-decoration-color: currentColor;
+}
+
 .copy-button {
   min-height: 2.2rem;
   padding: 0.35rem 0.8rem;
