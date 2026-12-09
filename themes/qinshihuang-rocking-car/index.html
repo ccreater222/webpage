@@ -48,15 +48,12 @@
             <h1 id="theme-title">秦始皇<span>摇摇车</span></h1>
             <p class="hero-lede">
               一道把秦代宫廷、皇帝冕服、喜羊羊、劣质塑料、儿童彩灯与梦核氛围同时塞进画面的
-              Three.js Prompt。这里收录 Gemini 4 Neon 的完整回答，以及可以立刻进入游玩的构建。
+              Three.js Prompt。这里收录 Gemini 4 Neon 与 Qwen4 35B-A3B 两个模型各自的回答，
+              都可以直接进入游玩。
             </p>
             <div class="hero-actions">
-              <a class="button button-primary" href="gemini-4-neon/">进入 Gemini 4 Neon 实机</a>
-              <a
-                class="button"
-                href="https://github.com/ccreater222/webpage/tree/main/themes/qinshihuang-rocking-car/gemini-4-neon/source"
-                >查看保留源码</a
-              >
+              <a class="button button-primary" href="gemini-4-neon/">Gemini 4 Neon 实机</a>
+              <a class="button" href="qwen4-35b-a3b/">Qwen4 35B-A3B 实机</a>
             </div>
           </div>
 
@@ -77,15 +74,15 @@
         <dl class="specimen-meta" aria-label="样本元数据">
           <div>
             <dt class="meta-key">Model</dt>
-            <dd><strong>Gemini 4 Neon</strong></dd>
+            <dd><strong>Gemini 4 Neon · Qwen4</strong></dd>
           </div>
           <div>
             <dt class="meta-key">Runtime</dt>
-            <dd><strong>Three.js + React</strong></dd>
+            <dd><strong>Three.js</strong></dd>
           </div>
           <div>
             <dt class="meta-key">Deliverable</dt>
-            <dd><strong>可交互构建</strong></dd>
+            <dd><strong>2 个可交互构建</strong></dd>
           </div>
           <div>
             <dt class="meta-key">Recorded</dt>
@@ -141,58 +138,108 @@
         <section class="content-section" aria-labelledby="variants-title">
           <div class="content-heading">
             <h2 id="variants-title">模型产物</h2>
-            <p>编译产物直接运行，原始源码完整保存在同一目录，方便同时评审视觉结果与技术实现。</p>
+            <p>
+              两个模型各自实现同一个世界。Gemini 交付编译后的 React 应用，Qwen4
+              交付源码与运行页面合一的单文件构建。
+            </p>
           </div>
 
-          <article class="variant-row">
-            <figure class="variant-preview">
-              <img
-                src="gemini-4-neon/previews/emperor.png"
-                alt="秦始皇冕服与摇摇车近景"
-                width="1440"
-                height="900"
-                loading="lazy"
-              />
-              <figcaption>龙颜特写 · Gemini 4 Neon</figcaption>
-            </figure>
+          <div class="variant-stack">
+            <article class="variant-row">
+              <figure class="variant-preview">
+                <img
+                  src="gemini-4-neon/previews/emperor.png"
+                  alt="秦始皇冕服与摇摇车近景"
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                />
+                <figcaption>龙颜特写 · Gemini 4 Neon</figcaption>
+              </figure>
 
-            <div class="variant-copy">
-              <p class="section-kicker">Build 01 / playable</p>
-              <h3>Gemini 4 Neon</h3>
-              <p>
-                用 React 组织界面、Three.js 实时渲染场景，并用 Web Audio 合成怀旧儿歌。包含
-                4 个机位、3 档摇摆力度、投币动作、中式梦核调色以及路径追踪开关。
-              </p>
-              <dl class="theme-facts">
-                <div>
-                  <dt>源码</dt>
-                  <dd>React 19 · TypeScript · Three.js r187</dd>
+              <div class="variant-copy">
+                <p class="section-kicker">Build 01 / playable</p>
+                <h3>Gemini 4 Neon</h3>
+                <p>
+                  用 React 组织界面、Three.js 实时渲染场景，并用 Web Audio 合成怀旧儿歌。包含
+                  4 个机位、3 档摇摆力度、投币动作、中式梦核调色以及路径追踪开关。
+                </p>
+                <dl class="theme-facts">
+                  <div>
+                    <dt>源码</dt>
+                    <dd>React 19 · TypeScript · Three.js r187</dd>
+                  </div>
+                  <div>
+                    <dt>构建</dt>
+                    <dd>Vite production build · 相对路径资源</dd>
+                  </div>
+                  <div>
+                    <dt>交互</dt>
+                    <dd>拖拽旋转 · 滚轮缩放 · 投币 · 切换机位</dd>
+                  </div>
+                </dl>
+                <div class="variant-actions">
+                  <a class="button button-primary" href="gemini-4-neon/">打开编译产物</a>
+                  <a
+                    class="button"
+                    href="https://github.com/ccreater222/webpage/tree/main/themes/qinshihuang-rocking-car/gemini-4-neon/source"
+                    >浏览源码目录</a
+                  >
                 </div>
-                <div>
-                  <dt>构建</dt>
-                  <dd>Vite production build · 相对路径资源</dd>
-                </div>
-                <div>
-                  <dt>交互</dt>
-                  <dd>拖拽旋转 · 滚轮缩放 · 投币 · 切换机位</dd>
-                </div>
-              </dl>
-              <div class="variant-actions">
-                <a class="button button-primary" href="gemini-4-neon/">打开编译产物</a>
-                <a
-                  class="button"
-                  href="https://github.com/ccreater222/webpage/tree/main/themes/qinshihuang-rocking-car/gemini-4-neon/source"
-                  >浏览源码目录</a
-                >
               </div>
-            </div>
-          </article>
+            </article>
+
+            <article class="variant-row">
+              <figure class="variant-preview">
+                <img
+                  src="qwen4-35b-a3b/previews/wide.webp"
+                  alt="Qwen4 生成的秦宫、秦始皇与喜羊羊摇摇车场景"
+                  width="1280"
+                  height="577"
+                  loading="lazy"
+                />
+                <figcaption>秦梦场景 · Qwen4 35B-A3B</figcaption>
+              </figure>
+
+              <div class="variant-copy">
+                <p class="section-kicker">Build 02 / single file</p>
+                <h3>Qwen4 35B-A3B</h3>
+                <p>
+                  没有构建步骤，也没有单独的源码目录：112 KB 的 HTML
+                  同时保存场景代码、着色器、纹理生成与 Web Audio 音乐。Three.js
+                  从 jsDelivr 加载，失败时自动切换备用 CDN。
+                </p>
+                <dl class="theme-facts">
+                  <div>
+                    <dt>源码</dt>
+                    <dd>单文件 HTML · 内联程序化建模</dd>
+                  </div>
+                  <div>
+                    <dt>构建</dt>
+                    <dd>无需构建 · Three.js 0.160 CDN</dd>
+                  </div>
+                  <div>
+                    <dt>交互</dt>
+                    <dd>入梦启动 · 拖拽 · 滚轮 · M 静音</dd>
+                  </div>
+                </dl>
+                <div class="variant-actions">
+                  <a class="button button-primary" href="qwen4-35b-a3b/">打开单文件产物</a>
+                  <a
+                    class="button"
+                    href="https://github.com/ccreater222/webpage/blob/main/themes/qinshihuang-rocking-car/qwen4-35b-a3b/index.html"
+                    >阅读单文件源码</a
+                  >
+                </div>
+              </div>
+            </article>
+          </div>
         </section>
 
         <section class="content-section" aria-labelledby="gallery-title">
           <div class="content-heading">
-            <h2 id="gallery-title">场景切片</h2>
-            <p>来自该产物运行画面的三张记录：大殿、人物特写与摇摇车侧视。</p>
+            <h2 id="gallery-title">Gemini 场景切片</h2>
+            <p>来自 Gemini 4 Neon 运行画面的三张记录：大殿、人物特写与摇摇车侧视。</p>
           </div>
 
           <div class="gallery-grid">
@@ -229,6 +276,46 @@
           </div>
         </section>
 
+        <section class="content-section" aria-labelledby="qwen-gallery-title">
+          <div class="content-heading">
+            <h2 id="qwen-gallery-title">Qwen4 场景切片</h2>
+            <p>Qwen4 的单文件运行画面：大殿全景、冕服近景与默认机位。</p>
+          </div>
+
+          <div class="gallery-grid">
+            <figure>
+              <img
+                src="qwen4-35b-a3b/previews/wide.webp"
+                alt="Qwen4 生成的秦宫大殿与摇摇车全景"
+                width="1280"
+                height="577"
+                loading="lazy"
+              />
+              <figcaption>大殿全景</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="qwen4-35b-a3b/previews/closeup.webp"
+                alt="Qwen4 生成的秦始皇冕服近景"
+                width="1280"
+                height="577"
+                loading="lazy"
+              />
+              <figcaption>冕服近景</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="qwen4-35b-a3b/previews/scene.webp"
+                alt="Qwen4 生成的默认机位场景"
+                width="1280"
+                height="577"
+                loading="lazy"
+              />
+              <figcaption>默认机位</figcaption>
+            </figure>
+          </div>
+        </section>
+
         <section class="content-section" aria-labelledby="build-title">
           <div class="content-heading">
             <h2 id="build-title">构建记录</h2>
@@ -239,10 +326,10 @@
             <div>
               <h3>ARCHIVE CHECK</h3>
               <ul class="check-list">
-                <li>TypeScript 类型检查通过</li>
-                <li>4 / 4 运动学单元测试通过</li>
-                <li>Vite 生产构建通过，共 1684 个模块</li>
-                <li>Chromium 实机加载通过，WebGL 与交互栏正常</li>
+                <li>Gemini：类型检查、4 / 4 单元测试与 Vite 构建通过</li>
+                <li>Gemini：Chromium 实机加载通过，WebGL 与交互栏正常</li>
+                <li>Qwen4：CDN 资源全部返回 200，Three.js 场景正常启动</li>
+                <li>Qwen4：入场、音乐、HUD 与移动端 Canvas 重排通过</li>
               </ul>
             </div>
             <div>

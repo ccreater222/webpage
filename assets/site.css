@@ -780,6 +780,11 @@ button {
   background: rgba(23, 18, 14, 0.72);
 }
 
+.variant-stack {
+  display: grid;
+  gap: 0.8rem;
+}
+
 .variant-preview {
   margin: 0;
 }
