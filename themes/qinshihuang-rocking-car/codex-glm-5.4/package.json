@@ -1,0 +1,18 @@
+{
+  "name": "qinshihuang-xi-yangyang-ride",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Qin Shi Huang on a Xi Yangyang kiddie ride — a three.js dreamcore scene",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test",
+    "start": "node server.mjs",
+    "cli": "node src/cli.js"
+  },
+  "dependencies": {
+    "esbuild": "^0.24.0",
+    "puppeteer-core": "^23.11.1",
+    "three": "^0.169.0"
+  }
+}

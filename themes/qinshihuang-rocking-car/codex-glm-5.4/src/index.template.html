@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>秦皇摇摇 · 梦核秦宫</title>
+<meta name="description" content="秦始皇坐喜羊羊儿童摇摇车 · three.js 实时渲染" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230a0910'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23d8b25e' font-family='serif'%3E%E7%A7%A6%3C/text%3E%3C/svg%3E" />
+<style>
+  :root {
+    --ink: #07070b;
+    --paper: #efe6d2;
+    --gold: #d8b25e;
+    --gold-dim: #8a6a2f;
+    --red: #b3241f;
+    --font-serif: "Songti SC", "Noto Serif SC", "STSong", "SimSun", Georgia, serif;
+    --font-sans: "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; background: var(--ink); overflow: hidden; }
+  body {
+    font-family: var(--font-sans);
+    color: var(--paper);
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+  }
+  #stage {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+  }
+  #stage canvas { display: block; width: 100%; height: 100%; }
+
+  .vignette-overlay {
+    position: fixed; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(120% 80% at 50% 45%, transparent 40%, rgba(4,3,8,0.55) 100%),
+      linear-gradient(to bottom, rgba(0,0,0,0.45) 0%, transparent 18%, transparent 78%, rgba(0,0,0,0.55) 100%);
+    mix-blend-mode: multiply;
+  }
+  .scanlines {
+    position: fixed; inset: 0; pointer-events: none; opacity: 0.055;
+    background: repeating-linear-gradient(to bottom, #fff 0 1px, transparent 1px 3px);
+    mix-blend-mode: overlay;
+  }
+  .frame {
+    position: fixed; inset: 14px; border: 1px solid rgba(216,178,94,0.22);
+    pointer-events: none; border-radius: 2px;
+  }
+  .frame::before, .frame::after {
+    content: ""; position: absolute; width: 26px; height: 26px; border-color: rgba(216,178,94,0.55); border-style: solid;
+  }
+  .frame::before { top: -1px; left: -1px; border-width: 1px 0 0 1px; }
+  .frame::after { bottom: -1px; right: -1px; border-width: 0 1px 1px 0; }
+
+  #loader {
+    position: fixed; inset: 0; z-index: 50;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 50% 45%, #151322 0%, #05050a 70%);
+    transition: opacity 0.9s ease, visibility 0.9s;
+  }
+  #loader.hidden { opacity: 0; visibility: hidden; }
+  #loader .seal {
+    font-family: var(--font-serif); font-size: 64px; line-height: 1;
+    color: var(--gold); border: 2px solid var(--gold); padding: 12px 16px;
+    box-shadow: 0 0 40px rgba(216,178,94,0.25), inset 0 0 30px rgba(216,178,94,0.12);
+    animation: sealPulse 2.6s ease-in-out infinite;
+  }
+  #loader .title {
+    margin-top: 26px; font-family: var(--font-serif); font-size: 22px; letter-spacing: 0.5em;
+    color: var(--paper); opacity: 0.85;
+  }
+  #loader .sub { margin-top: 10px; font-size: 12px; letter-spacing: 0.32em; color: rgba(239,230,210,0.42); }
+  #loader .bar { margin-top: 28px; width: 180px; height: 1px; background: rgba(216,178,94,0.18); overflow: hidden; }
+  #loader .bar i { display: block; width: 40%; height: 100%; background: var(--gold); animation: slide 1.4s ease-in-out infinite; }
+  #loader .err { color: #ff8a80; font-size: 14px; text-align: center; line-height: 1.8; }
+  #loader .err small { color: rgba(255,138,128,0.6); font-size: 11px; font-family: ui-monospace, monospace; }
+  @keyframes slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(350%); } }
+  @keyframes sealPulse { 0%,100% { opacity: 0.85; } 50% { opacity: 1; box-shadow: 0 0 55px rgba(216,178,94,0.35), inset 0 0 30px rgba(216,178,94,0.18); } }
+
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+    display: flex; align-items: flex-start; justify-content: space-between;
+    padding: 26px 32px; pointer-events: none;
+  }
+  .brand { pointer-events: auto; }
+  .brand h1 {
+    margin: 0; font-family: var(--font-serif); font-weight: 500;
+    font-size: clamp(20px, 2.4vw, 32px); letter-spacing: 0.28em; color: var(--paper);
+    text-shadow: 0 2px 24px rgba(0,0,0,0.9);
+  }
+  .brand .en {
+    margin-top: 6px; font-size: 10px; letter-spacing: 0.34em; text-transform: uppercase;
+    color: rgba(239,230,210,0.38);
+  }
+  .top-right { text-align: right; pointer-events: auto; }
+  .dynasty {
+    font-family: var(--font-serif); font-size: 12px; letter-spacing: 0.3em;
+    color: rgba(216,178,94,0.7);
+  }
+  #fps { margin-top: 6px; font-size: 10px; letter-spacing: 0.18em; color: rgba(239,230,210,0.3); font-variant-numeric: tabular-nums; }
+
+  .controls {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 14px; padding: 24px 28px calc(24px + env(safe-area-inset-bottom));
+    pointer-events: none;
+  }
+  .controls > * { pointer-events: auto; }
+  .coin-wrap { position: relative; }
+  #start {
+    position: relative; display: flex; align-items: center; gap: 14px;
+    padding: 14px 24px 14px 16px; border-radius: 999px;
+    background: linear-gradient(180deg, rgba(179,36,31,0.96), rgba(122,16,14,0.96));
+    border: 1px solid rgba(255,196,120,0.55);
+    color: #ffe9c4; font-family: var(--font-sans); font-size: 14px; letter-spacing: 0.12em;
+    cursor: pointer; box-shadow: 0 8px 34px rgba(150,20,14,0.5), inset 0 1px 0 rgba(255,255,255,0.18);
+    transition: transform 0.18s ease, box-shadow 0.3s ease, filter 0.3s ease;
+  }
+  #start:hover { transform: translateY(-2px); box-shadow: 0 14px 44px rgba(170,24,18,0.65), inset 0 1px 0 rgba(255,255,255,0.2); }
+  #start:active { transform: translateY(0) scale(0.985); }
+  #start .coin {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ffe9a8, #d8b25e 55%, #7a5a1e 100%);
+    box-shadow: inset 0 0 0 3px rgba(120,86,30,0.55), 0 2px 8px rgba(0,0,0,0.4);
+    position: relative; flex: 0 0 auto;
+  }
+  #start .coin::after {
+    content: ""; position: absolute; inset: 9px; background: #6a4c16; border-radius: 50%;
+    box-shadow: inset 0 0 0 1px rgba(255,220,140,0.3);
+  }
+  #start.active { filter: saturate(0.7) brightness(0.9); }
+  #start.active .coin { animation: coinSpin 2.4s linear infinite; }
+  @keyframes coinSpin { 0% { transform: rotateY(0); } 100% { transform: rotateY(360deg); } }
+
+  .button-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .ctl {
+    appearance: none; border: 1px solid rgba(216,178,94,0.28);
+    background: rgba(12,11,18,0.62); color: rgba(239,230,210,0.78);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    padding: 9px 14px; border-radius: 999px; font-family: var(--font-sans);
+    font-size: 11px; letter-spacing: 0.1em; cursor: pointer;
+    transition: border-color 0.2s, background 0.2s, color 0.2s;
+  }
+  .ctl:hover { border-color: rgba(216,178,94,0.65); color: var(--paper); }
+  .ctl.active { border-color: var(--gold); color: var(--gold); background: rgba(216,178,94,0.10); }
+
+  .hint {
+    position: fixed; left: 32px; bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 20;
+    font-size: 10px; letter-spacing: 0.22em; line-height: 2; color: rgba(239,230,210,0.34);
+    pointer-events: none;
+  }
+  .hint b { color: rgba(216,178,94,0.6); font-weight: 400; }
+  #toast {
+    position: fixed; left: 50%; bottom: 108px; transform: translateX(-50%) translateY(8px);
+    z-index: 30; padding: 10px 20px; border-radius: 999px;
+    background: rgba(10,9,14,0.82); border: 1px solid rgba(216,178,94,0.4);
+    color: var(--gold); font-size: 12px; letter-spacing: 0.16em;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s, transform 0.3s;
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  #hud {
+    position: fixed; top: 50%; left: 32px; z-index: 20; transform: translateY(-50%) rotate(180deg);
+    writing-mode: vertical-rl; font-family: var(--font-serif); font-size: 12px;
+    letter-spacing: 0.5em; color: rgba(216,178,94,0.32); pointer-events: none;
+    transition: color 0.6s, text-shadow 0.6s;
+  }
+  #hud.live { color: rgba(216,178,94,0.7); text-shadow: 0 0 18px rgba(216,178,94,0.35); }
+
+  #status {
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    z-index: 5; font-size: 11px; letter-spacing: 0.3em; color: rgba(239,230,210,0.35);
+    pointer-events: none; transition: opacity 0.6s;
+  }
+
+  @media (max-width: 760px) {
+    header { padding: 18px 18px; }
+    .brand h1 { font-size: 20px; letter-spacing: 0.22em; }
+    .brand .en { font-size: 9px; letter-spacing: 0.24em; }
+    .dynasty { font-size: 10px; }
+    .controls { padding: 16px 16px calc(18px + env(safe-area-inset-bottom)); flex-direction: column; align-items: stretch; gap: 10px; }
+    .button-row { justify-content: center; }
+    .hint { display: none; }
+    #hud { display: none; }
+    #start { justify-content: center; padding: 13px 20px; }
+    .coin-wrap { width: 100%; }
+    #start { width: 100%; }
+    #toast { bottom: 176px; font-size: 11px; }
+    .frame { inset: 8px; }
+  }
+  @media (max-height: 480px) {
+    .hint, #hud { display: none; }
+    header { padding: 12px 18px; }
+  }
+</style>
+</head>
+<body>
+  <div id="stage"></div>
+  <div class="vignette-overlay"></div>
+  <div class="scanlines"></div>
+  <div class="frame"></div>
+
+  <div id="loader">
+    <div class="seal">秦</div>
+    <div class="title">秦 皇 摇 摇</div>
+    <div class="sub">DREAMCORE · QIN PALACE</div>
+    <div class="bar"><i></i></div>
+  </div>
+
+  <header>
+    <div class="brand">
+      <h1>秦皇摇摇</h1>
+      <div class="en">Qin Shi Huang · Xi Yangyang Kiddie Ride</div>
+    </div>
+    <div class="top-right">
+      <div class="dynasty">咸阳宫 · 夜</div>
+      <div id="fps">— fps</div>
+    </div>
+  </header>
+
+  <div id="hud">大秦 · 万世 · 一系</div>
+  <div id="status">正在布置咸阳宫…</div>
+
+  <div class="controls">
+    <div class="coin-wrap">
+      <button id="start" aria-label="投币启动摇摇车">
+        <span class="coin"></span>
+        <span class="label">投币 · 一元</span>
+      </button>
+    </div>
+    <div class="button-row">
+      <button class="ctl" id="mute"><span class="label">声音：开</span></button>
+      <button class="ctl" id="orbit"><span class="label">自动环绕：开</span></button>
+      <button class="ctl" id="pattern"><span class="label">灯效：追光</span></button>
+      <button class="ctl" id="quality"><span class="label">画质：高</span></button>
+    </div>
+  </div>
+
+  <div class="hint">
+    <b>拖拽</b> 环视 · <b>滚轮</b> 推近<br/>
+    <b>空格</b> 投币 · <b>M</b> 静音 · <b>O</b> 环绕
+  </div>
+
+  <div id="toast"></div>
+
+  <!--APP_BUNDLE-->
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%238c1f22'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='%23c9a24a'>秦</text></svg>">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>秦 · 喜羊羊摇摇车 | 中式梦核</title>
+<style>
+  :root { --gold:#c9a24a; --ink:#0b0910; --red:#8c1f22; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; overflow:hidden; background:var(--ink); color:#e8dcc0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",serif; }
+  #app { position:fixed; inset:0; }
+  canvas { display:block; }
+  #vignette { position:fixed; inset:0; pointer-events:none;
+    background:radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 38%, rgba(6,4,10,.55) 100%);
+    mix-blend-mode:multiply; }
+  #grain { position:fixed; inset:0; pointer-events:none; opacity:.10;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/></filter><rect width='120' height='120' filter='url(%23n)' opacity='.5'/></svg>"); }
+  #hud { position:fixed; left:24px; top:22px; pointer-events:none; user-select:none; }
+  #title { font-size:25px; letter-spacing:.34em; color:#e5c777; font-weight:600;
+    text-shadow:0 0 22px rgba(201,162,74,.5), 0 2px 4px #000; }
+  #sub { font-size:11px; letter-spacing:.3em; color:#a08e72; margin-top:8px; }
+  #seal { display:inline-block; margin-top:16px; padding:7px 9px; border:1px solid #8c1f22;
+    color:#c04a44; font-size:12px; letter-spacing:.22em; writing-mode:vertical-rl;
+    background:rgba(20,8,10,.45); transform:rotate(-4deg); }
+  #panel { position:fixed; right:22px; bottom:22px; display:flex; flex-direction:column;
+    gap:8px; align-items:flex-end; }
+  button { pointer-events:auto; cursor:pointer; background:rgba(18,12,16,.72); color:#d8c79b;
+    border:1px solid rgba(201,162,74,.42); padding:9px 15px; font-size:12px; letter-spacing:.14em;
+    font-family:inherit; backdrop-filter:blur(8px); transition:.2s; }
+  button:hover { background:rgba(90,25,28,.75); border-color:#e5c777; color:#fff2cf; }
+  #tips { position:fixed; left:24px; bottom:22px; font-size:11px; color:#8d826e;
+    letter-spacing:.1em; line-height:1.9; pointer-events:none; }
+  #status { color:#c9a24a; }
+  #error { display:none; position:fixed; left:50%; top:50%; transform:translate(-50%,-50%);
+    background:#2a0e12; border:1px solid #a33; padding:20px; white-space:pre-wrap;
+    font-size:13px; max-width:80vw; z-index:20; }
+  #loading { position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+    background:#0b0910; z-index:30; transition:opacity .8s; flex-direction:column; gap:18px; }
+  #loading .l { width:170px; height:1px; background:linear-gradient(90deg,transparent,#c9a24a,transparent);
+    animation:p 1.6s ease-in-out infinite; }
+  @keyframes p { 0%,100%{opacity:.2; transform:scaleX(.4)} 50%{opacity:1; transform:scaleX(1)} }
+  #loading .t { font-size:13px; letter-spacing:.42em; color:#a08e72; }
+  #fps { position:fixed; right:22px; top:22px; font-size:11px; color:#6f6858; letter-spacing:.1em; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="vignette"></div><div id="grain"></div>
+<div id="hud">
+  <div id="title">始皇帝 · 喜羊羊</div>
+  <div id="sub">QIN SHI HUANG × PLEASANT GOAT KIDDIE RIDE</div>
+  <div id="seal">咸阳宫 · 魇</div>
+</div>
+<div id="fps">-- FPS</div>
+<div id="tips">
+  拖拽旋转 · 滚轮缩放 · 右键平移<br>
+  1 / 2 / 3 镜头预设 · M 音乐 · 双击画面投币<br>
+  <span id="status">初始化中…</span>
+</div>
+<div id="panel">
+  <button id="audioBtn">♪ 音乐 · 关</button>
+  <button id="camBtn">镜头 · 自动</button>
+  <button id="lightBtn">环境光闭塞 · 开</button>
+  <button id="resetBtn">复位视角</button>
+</div>
+<div id="error"></div>
+<div id="loading"><div class="t">正在起宫 · 造车 · 铸人</div><div class="l"></div></div>
+<script type="module">
+/* __BUNDLE__ */
+</script>
+</body>
+</html>

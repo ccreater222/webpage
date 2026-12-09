@@ -1,0 +1,51 @@
+{
+  "theme": "秦始皇摇摇车",
+  "prompt": "prompt.md",
+  "prompt_source": "https://x.com/UFO2002616/status/2128656455888949491",
+  "recorded": "2026-12-09",
+  "artifacts": [
+    {
+      "directory": "gemini-4-neon",
+      "model": "Gemini 4 Neon",
+      "reasoning": "provider default"
+    },
+    {
+      "directory": "qwen4-35b-a3b",
+      "model": "Qwen4 35B-A3B",
+      "reasoning": "provider default"
+    },
+    {
+      "directory": "codex-hy4",
+      "model": "Hy4",
+      "provider": "Codex",
+      "reasoning": "max",
+      "run": "isolated empty directory"
+    },
+    {
+      "directory": "codex-deepseek-v4.1-flash",
+      "model": "DeepSeek V4.1 Flash",
+      "provider": "Codex",
+      "reasoning": "max",
+      "run": "isolated empty directory"
+    },
+    {
+      "directory": "codex-glm-5.4",
+      "model": "GLM 5.4",
+      "provider": "Codex",
+      "reasoning": "max",
+      "run": "isolated empty directory"
+    },
+    {
+      "directory": "codex-kimi-k3.1-pro",
+      "model": "Kimi K3.1 Pro",
+      "provider": "Codex",
+      "reasoning": "max",
+      "run": "isolated empty directory"
+    }
+  ],
+  "verification": {
+    "runtime": "WebGL 2",
+    "viewports": ["desktop", "390x844"],
+    "requirements": ["canvas starts", "no fatal console errors", "no horizontal overflow", "audio and motion controls respond"]
+  }
+}

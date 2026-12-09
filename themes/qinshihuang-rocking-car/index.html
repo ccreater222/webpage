@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="秦始皇摇摇车：同一道 3D 场景 Prompt 的模型对比档案。收录 Gemini 4 Neon 的可运行构建、完整源码与验证记录。"
+      content="秦始皇摇摇车：同一道 3D 场景 Prompt 的模型对比档案。收录六个模型的可运行构建、完整源码与验证记录。"
     />
     <meta name="theme-color" content="#130f0c" />
     <meta property="og:title" content="秦始皇摇摇车 · 造梦样本" />
@@ -15,7 +15,7 @@
     />
     <meta
       property="og:image"
-      content="https://ccreater222.github.io/webpage/themes/qinshihuang-rocking-car/gemini-4-neon/previews/palace.png"
+      content="https://ccreater222.github.io/webpage/themes/qinshihuang-rocking-car/codex-glm-5.4/previews/desktop.webp"
     />
     <meta property="og:type" content="article" />
     <title>秦始皇摇摇车 · 造梦样本</title>
@@ -48,24 +48,25 @@
             <h1 id="theme-title">秦始皇<span>摇摇车</span></h1>
             <p class="hero-lede">
               一道把秦代宫廷、皇帝冕服、喜羊羊、劣质塑料、儿童彩灯与梦核氛围同时塞进画面的
-              Three.js Prompt。这里收录 Gemini 4 Neon 与 Qwen4 35B-A3B 两个模型各自的回答，
-              都可以直接进入游玩。
+              Three.js Prompt。这里收录六个模型各自的回答：Gemini 4 Neon、Qwen4
+              35B-A3B，以及四份从空目录独立生成的 Codex 实验，都可以直接进入游玩。
             </p>
             <div class="hero-actions">
               <a class="button button-primary" href="gemini-4-neon/">Gemini 4 Neon 实机</a>
               <a class="button" href="qwen4-35b-a3b/">Qwen4 35B-A3B 实机</a>
+              <a class="button" href="#codex-experiment">Codex ×4</a>
             </div>
           </div>
 
           <figure class="hero-plate">
             <img
-              src="gemini-4-neon/previews/palace.png"
-              alt="中式宫殿内，秦始皇坐在喜羊羊儿童摇摇车上"
+              src="codex-glm-5.4/previews/desktop.webp"
+              alt="GLM 5.4 生成的秦宫夜景、秦始皇与喜羊羊摇摇车"
               width="1440"
               height="900"
             />
             <figcaption>
-              <span>默认机位 · 大殿全景</span>
+              <span>投币运转 · GLM 5.4</span>
               <span>1440 × 900</span>
             </figcaption>
           </figure>
@@ -74,7 +75,7 @@
         <dl class="specimen-meta" aria-label="样本元数据">
           <div>
             <dt class="meta-key">Model</dt>
-            <dd><strong>Gemini 4 Neon · Qwen4</strong></dd>
+            <dd><strong>6 个模型 · 6 份实现</strong></dd>
           </div>
           <div>
             <dt class="meta-key">Runtime</dt>
@@ -82,11 +83,11 @@
           </div>
           <div>
             <dt class="meta-key">Deliverable</dt>
-            <dd><strong>2 个可交互构建</strong></dd>
+            <dd><strong>6 个可交互构建</strong></dd>
           </div>
           <div>
             <dt class="meta-key">Recorded</dt>
-            <dd><strong>2026.12</strong></dd>
+            <dd><strong>2026.12 · max</strong></dd>
           </div>
         </dl>
 
@@ -139,8 +140,8 @@
           <div class="content-heading">
             <h2 id="variants-title">模型产物</h2>
             <p>
-              两个模型各自实现同一个世界。Gemini 交付编译后的 React 应用，Qwen4
-              交付源码与运行页面合一的单文件构建。
+              六个模型各自实现同一个世界。Gemini 交付编译后的 React 应用，Qwen4
+              与四份 Codex 产物均保留可运行构建、源码和各自的技术记录。
             </p>
           </div>
 
@@ -233,6 +234,181 @@
                 </div>
               </div>
             </article>
+          </div>
+
+          <div id="codex-experiment">
+            <div class="experiment-note">
+              <strong>Codex 独立生成实验</strong>
+              <p>
+                四份实现分别在独立空目录中生成，运行期间禁止读取其他模型目录、现有站点或 Downloads
+                中的参考产物。统一使用 Codex 与最大思考强度；这里保留的是模型交付原样，仅做了发布目录整理。
+              </p>
+              <p class="experiment-model-list">
+                Hy4 / DeepSeek V4.1 Flash / GLM 5.4 / Kimi K3.1 Pro · reasoning max · isolated runs
+              </p>
+            </div>
+
+            <div class="variant-comparison">
+              <article class="variant-card">
+                <figure class="variant-preview">
+                  <img
+                    src="codex-hy4/previews/desktop.webp"
+                    alt="Hy4 生成的秦宫、秦始皇与喜羊羊摇摇车"
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                  />
+                  <figcaption>投币运转 · Hy4</figcaption>
+                </figure>
+                <div class="variant-card-body">
+                  <p class="section-kicker">Build 03 / max reasoning</p>
+                  <h3>Hy4</h3>
+                  <p>
+                    把整套场景压进一个 808 KiB 自包含 HTML，离线也可运行。秦宫构件、雕塑化冕冠人物与
+                    59 颗彩灯层次最清楚，前后景关系也最稳定。
+                  </p>
+                  <dl class="theme-facts">
+                    <div>
+                      <dt>交付</dt>
+                      <dd>单文件 · 零 CDN</dd>
+                    </div>
+                    <div>
+                      <dt>渲染</dt>
+                      <dd>Three.js r160 · SSAO + Bloom</dd>
+                    </div>
+                  </dl>
+                  <div class="variant-card-actions">
+                    <a class="button button-primary" href="codex-hy4/">打开实机</a>
+                    <a class="button" href="codex-hy4/RUN.md">运行记录</a>
+                    <a
+                      class="button"
+                      href="https://github.com/ccreater222/webpage/tree/main/themes/qinshihuang-rocking-car/codex-hy4"
+                      >源码</a
+                    >
+                  </div>
+                </div>
+              </article>
+
+              <article class="variant-card">
+                <figure class="variant-preview">
+                  <img
+                    src="codex-deepseek-v4.1-flash/previews/desktop.webp"
+                    alt="DeepSeek V4.1 Flash 生成的月洞门秦宫与摇摇车"
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                  />
+                  <figcaption>月洞门夜景 · DeepSeek V4.1 Flash</figcaption>
+                </figure>
+                <div class="variant-card-body">
+                  <p class="section-kicker">Build 04 / max reasoning</p>
+                  <h3>DeepSeek<br />V4.1 Flash</h3>
+                  <p>
+                    用月洞门、屏风与铜炉围出一座夜色电影棚。1546 个 Mesh、约 48.9
+                    万三角面，彩灯、机械声和合成童谣都由一条启动按钮接管。
+                  </p>
+                  <dl class="theme-facts">
+                    <div>
+                      <dt>交付</dt>
+                      <dd>179 KiB · 源码分离</dd>
+                    </div>
+                    <div>
+                      <dt>渲染</dt>
+                      <dd>Three.js r170 · SSAO + Bloom</dd>
+                    </div>
+                  </dl>
+                  <div class="variant-card-actions">
+                    <a class="button button-primary" href="codex-deepseek-v4.1-flash/">打开实机</a>
+                    <a class="button" href="codex-deepseek-v4.1-flash/RUN.md">运行记录</a>
+                    <a
+                      class="button"
+                      href="https://github.com/ccreater222/webpage/tree/main/themes/qinshihuang-rocking-car/codex-deepseek-v4.1-flash"
+                      >源码</a
+                    >
+                  </div>
+                </div>
+              </article>
+
+              <article class="variant-card">
+                <figure class="variant-preview">
+                  <img
+                    src="codex-glm-5.4/previews/desktop.webp"
+                    alt="GLM 5.4 生成的中式梦核秦宫舞台"
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                  />
+                  <figcaption>舞台装置 · GLM 5.4</figcaption>
+                </figure>
+                <div class="variant-card-body">
+                  <p class="section-kicker">Build 05 / max reasoning</p>
+                  <h3>GLM 5.4</h3>
+                  <p>
+                    将御座替换成一座霓虹摇摇车舞台，GTAO、Bloom 与自研梦核后处理叠出颗粒和暗角。
+                    52 颗可编程灯支持追光、碎星、彩虹与爆闪。
+                  </p>
+                  <dl class="theme-facts">
+                    <div>
+                      <dt>交付</dt>
+                      <dd>785 KiB · 离线单文件</dd>
+                    </div>
+                    <div>
+                      <dt>渲染</dt>
+                      <dd>Three.js r169 · GTAO + DreamShader</dd>
+                    </div>
+                  </dl>
+                  <div class="variant-card-actions">
+                    <a class="button button-primary" href="codex-glm-5.4/">打开实机</a>
+                    <a class="button" href="codex-glm-5.4/RUN.md">运行记录</a>
+                    <a
+                      class="button"
+                      href="https://github.com/ccreater222/webpage/tree/main/themes/qinshihuang-rocking-car/codex-glm-5.4"
+                      >源码</a
+                    >
+                  </div>
+                </div>
+              </article>
+
+              <article class="variant-card">
+                <figure class="variant-preview">
+                  <img
+                    src="codex-kimi-k3.1-pro/previews/desktop.webp"
+                    alt="Kimi K3.1 Pro 生成的帝囿秦宫与喜羊羊摇摇车"
+                    width="1280"
+                    height="800"
+                    loading="lazy"
+                  />
+                  <figcaption>帝囿 · Kimi K3.1 Pro</figcaption>
+                </figure>
+                <div class="variant-card-body">
+                  <p class="section-kicker">Build 06 / max reasoning</p>
+                  <h3>Kimi K3.1 Pro</h3>
+                  <p>
+                    以「帝囿」为题组织界面与镜头语言，1392 个 Mesh、约 59.7
+                    万面，GTAO、胶片颗粒和「近观帝王」视角让场景更像一件梦境装置。
+                  </p>
+                  <dl class="theme-facts">
+                    <div>
+                      <dt>交付</dt>
+                      <dd>64 KiB · 源码与测试</dd>
+                    </div>
+                    <div>
+                      <dt>渲染</dt>
+                      <dd>Three.js r170 · GTAO + 胶片后处理</dd>
+                    </div>
+                  </dl>
+                  <div class="variant-card-actions">
+                    <a class="button button-primary" href="codex-kimi-k3.1-pro/">打开实机</a>
+                    <a class="button" href="codex-kimi-k3.1-pro/RUN.md">运行记录</a>
+                    <a
+                      class="button"
+                      href="https://github.com/ccreater222/webpage/tree/main/themes/qinshihuang-rocking-car/codex-kimi-k3.1-pro"
+                      >源码</a
+                    >
+                  </div>
+                </div>
+              </article>
+            </div>
           </div>
         </section>
 
@@ -330,6 +506,9 @@
                 <li>Gemini：Chromium 实机加载通过，WebGL 与交互栏正常</li>
                 <li>Qwen4：CDN 资源全部返回 200，Three.js 场景正常启动</li>
                 <li>Qwen4：入场、音乐、HUD 与移动端 Canvas 重排通过</li>
+                <li>Codex ×4：独立目录生成，源码未交叉引用或共享</li>
+                <li>Codex ×4：桌面与 390 × 844 实机加载通过，无致命控制台错误</li>
+                <li>Codex ×4：Web Audio、彩灯、镜头与非线性摇动均可触发</li>
               </ul>
             </div>
             <div>
@@ -337,14 +516,19 @@
               <pre><code>cd gemini-4-neon/source
 npm install --legacy-peer-deps
 npm run build -- --base=./
-rsync -a dist/ ../</code></pre>
+rsync -a dist/ ../
+
+cd ../../codex-hy4 && npm install && npm run build
+cd ../codex-deepseek-v4.1-flash && npm install && npm run build
+cd ../codex-glm-5.4 && npm install && npm run build
+# codex-kimi-k3.1-pro 无需构建，直接访问 index.html</code></pre>
             </div>
           </div>
         </section>
       </main>
 
       <footer class="site-footer subpage-footer">
-        <span>Prompt 原样存档 · 构建经由人工验证</span>
+        <span>Prompt 原样存档 · 六个模型独立实测</span>
         <a href="../../">返回造梦样本</a>
       </footer>
     </div>

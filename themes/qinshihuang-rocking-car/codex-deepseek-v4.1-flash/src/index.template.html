@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="永夜宫 · 始皇投币：秦始皇帝乘坐喜羊羊儿童摇摇车的实时 3D 梦境。冕冠、十二旒、秦宫与劣质塑料摇摇车。"
+    />
+    <meta name="theme-color" content="#07090a" />
+    <title>永夜宫 · 始皇投币</title>
+    <style>
+/*__STYLES__*/
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <canvas
+      id="scene"
+      data-scene-root
+      tabindex="0"
+      aria-label="可交互三维场景：秦始皇坐在发光的喜羊羊儿童摇摇车上，位于夜色中的秦宫正殿"
+    ></canvas>
+
+    <div class="grain-layer" aria-hidden="true"></div>
+    <div class="vignette-layer" aria-hidden="true"></div>
+    <div class="scan-layer" aria-hidden="true"></div>
+
+    <header class="hud hud-top" id="hud">
+      <div class="brand-block">
+        <div class="eyebrow"><span class="live-dot"></span>骊山梦境档案 / 一九九七 · 夜</div>
+        <h1>永夜宫<span>始皇投币</span></h1>
+        <p>咸陽宮 · 正殿 · 原御座处</p>
+      </div>
+      <nav class="control-rail" aria-label="场景控制">
+        <button class="control-button" id="soundButton" type="button" aria-label="关闭声音" title="声音">
+          <span class="control-icon" aria-hidden="true">音</span>
+          <span class="control-label">声音</span>
+        </button>
+        <button class="control-button" id="resetButton" type="button" aria-label="重置镜头" title="重置镜头">
+          <span class="control-icon" aria-hidden="true">视</span>
+          <span class="control-label">归位</span>
+        </button>
+        <button class="control-button" id="qualityButton" type="button" aria-label="切换画质" title="画质">
+          <span class="control-icon" aria-hidden="true">质</span>
+          <span class="control-label">画质</span>
+        </button>
+        <button class="control-button" id="fullButton" type="button" aria-label="全屏" title="全屏">
+          <span class="control-icon" aria-hidden="true">全</span>
+          <span class="control-label">全屏</span>
+        </button>
+      </nav>
+    </header>
+
+    <div class="side-mark side-mark-left" aria-hidden="true">
+      <span>大秦</span><i></i><span>永夜</span>
+    </div>
+    <div class="side-mark side-mark-right" aria-hidden="true">
+      <span>WESTERN QIN</span><i></i><span>NO. 001</span>
+    </div>
+
+    <div class="start-overlay" id="startOverlay">
+      <div class="opening-panel">
+        <div class="panel-corner corner-tl"></div>
+        <div class="panel-corner corner-tr"></div>
+        <div class="panel-corner corner-bl"></div>
+        <div class="panel-corner corner-br"></div>
+        <p class="opening-kicker">骊山 · 梦境放映室 第七号</p>
+        <div class="opening-title">
+          <span class="seal" aria-hidden="true">秦</span>
+          <div>
+            <h2>喜羊羊<br />御驾</h2>
+            <p class="opening-sub">儿童电动摇摇车 · 宫廷限定版</p>
+          </div>
+        </div>
+        <div class="price-line">
+          <span>投币一次</span><b>¥ 1.00</b><span>摇动三分钟</span>
+        </div>
+        <button class="coin-button" id="startButton" type="button">
+          <span class="coin-slot" aria-hidden="true"></span>
+          <span class="coin-main">投币开摇</span>
+          <span class="coin-secondary">INSERT COIN</span>
+        </button>
+        <p class="opening-note">
+          本机音量大。按下按钮即播放合成儿童音乐与机械音。<br />
+          拖动环视，滚轮远近；寻找藏在宫里的十二旒。
+        </p>
+        <div class="opening-footer">
+          <span>帝御童心</span>
+          <span class="tiny-stamp">永夜宫藏</span>
+          <span>限一人乘坐</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud hud-bottom">
+      <div class="instruction">
+        <span class="mouse-glyph" aria-hidden="true"></span>
+        <span>拖动环视</span><i></i><span>滚轮推近</span><i></i><span>空格静音</span>
+      </div>
+      <div class="recording">
+        <span class="rec-dot"></span>
+        <span>REC</span>
+        <span id="timecode">1997-08-17&nbsp;&nbsp;03:17:42</span>
+        <span class="fps" id="fps">-- FPS</span>
+      </div>
+    </div>
+
+    <div class="boot" id="boot">
+      <div class="boot-glyph">秦</div>
+      <div class="boot-copy">
+        <span>正在点灯</span>
+        <i><b id="bootBar"></b></i>
+        <small id="bootStatus">载入宫阙与塑料羊</small>
+      </div>
+    </div>
+
+    <div class="fallback" id="fallback" hidden>
+      <h2>此机需要 WebGL 2</h2>
+      <p>浏览器未能开出梦境。请启用硬件加速，或改用最新版 Chrome / Edge / Safari。</p>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module">
+/*__APP__*/
+    </script>
+  </body>
+</html>

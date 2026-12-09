@@ -1,0 +1,16 @@
+{
+  "name": "qin-sheep-ride",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A single-file Three.js Qin palace animatronic diorama",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "serve": "node tools/serve.mjs",
+    "test": "node --test tests/scene.test.mjs",
+    "render": "node tools/render-cli.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.55.0"
+  }
+}
