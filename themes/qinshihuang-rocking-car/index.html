@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="秦始皇摇摇车：同一道 3D 场景 Prompt 的模型对比档案。收录 Gemini 4 Neon 的可运行构建、完整源码与验证记录。"
+    />
+    <meta name="theme-color" content="#130f0c" />
+    <meta property="og:title" content="秦始皇摇摇车 · 造梦样本" />
+    <meta
+      property="og:description"
+      content="秦宫、冕服、做旧塑料与儿童彩灯：一道中式梦核 3D Prompt 的模型产物档案。"
+    />
+    <meta
+      property="og:image"
+      content="https://ccreater222.github.io/webpage/themes/qinshihuang-rocking-car/gemini-4-neon/previews/palace.png"
+    />
+    <meta property="og:type" content="article" />
+    <title>秦始皇摇摇车 · 造梦样本</title>
+    <link rel="stylesheet" href="../../assets/site.css" />
+    <script src="../../assets/site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="../../" aria-label="返回造梦样本首页">
+          <span class="brand-mark" aria-hidden="true">C</span>
+          <span>ccreater222</span>
+        </a>
+        <p class="site-context">Theme 001 · Qin rocking ride</p>
+        <nav class="site-nav" aria-label="主导航">
+          <a href="../../#themes">全部主题</a>
+          <a href="https://github.com/ccreater222/webpage">GitHub</a>
+        </nav>
+      </header>
+
+      <main id="main">
+        <section class="theme-hero" aria-labelledby="theme-title">
+          <div>
+            <p class="breadcrumb">
+              <a href="../../">造梦样本</a>
+              &nbsp;/&nbsp; 测试主题 001
+            </p>
+            <p class="hero-kicker">Chinese dreamcore · 3D prompt</p>
+            <h1 id="theme-title">秦始皇<span>摇摇车</span></h1>
+            <p class="hero-lede">
+              一道把秦代宫廷、皇帝冕服、喜羊羊、劣质塑料、儿童彩灯与梦核氛围同时塞进画面的
+              Three.js Prompt。这里收录 Gemini 4 Neon 的完整回答，以及可以立刻进入游玩的构建。
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="gemini-4-neon/">进入 Gemini 4 Neon 实机</a>
+              <a
+                class="button"
+                href="https://github.com/ccreater222/webpage/tree/main/themes/qinshihuang-rocking-car/gemini-4-neon/source"
+                >查看保留源码</a
+              >
+            </div>
+          </div>
+
+          <figure class="hero-plate">
+            <img
+              src="gemini-4-neon/previews/palace.png"
+              alt="中式宫殿内，秦始皇坐在喜羊羊儿童摇摇车上"
+              width="1440"
+              height="900"
+            />
+            <figcaption>
+              <span>默认机位 · 大殿全景</span>
+              <span>1440 × 900</span>
+            </figcaption>
+          </figure>
+        </section>
+
+        <dl class="specimen-meta" aria-label="样本元数据">
+          <div>
+            <dt class="meta-key">Model</dt>
+            <dd><strong>Gemini 4 Neon</strong></dd>
+          </div>
+          <div>
+            <dt class="meta-key">Runtime</dt>
+            <dd><strong>Three.js + React</strong></dd>
+          </div>
+          <div>
+            <dt class="meta-key">Deliverable</dt>
+            <dd><strong>可交互构建</strong></dd>
+          </div>
+          <div>
+            <dt class="meta-key">Recorded</dt>
+            <dd><strong>2026.12</strong></dd>
+          </div>
+        </dl>
+
+        <section class="content-section" aria-labelledby="prompt-title">
+          <div class="content-heading">
+            <h2 id="prompt-title">原始 Prompt</h2>
+            <p>
+              每份产物都从这段文字开始。保留原样，不做润色，便于判断模型真正响应了哪些要求。
+            </p>
+          </div>
+
+          <div class="prompt-sheet">
+            <div class="prompt-toolbar">
+              <p>Prompt / v1 / 中文</p>
+              <button class="copy-button" type="button" data-copy-prompt>复制 Prompt</button>
+            </div>
+            <div class="prompt-text" id="prompt-text">
+              <p>用threejs生成一个秦始皇坐喜羊羊儿童摇摇车，要有精致逼真的高精度建模</p>
+              <p>
+                秦始皇的服装要符合角色身份，尽可能的细节，考虑各种配饰和花纹，人物五官不要几何化
+              </p>
+              <p>
+                喜羊羊儿童摇摇车要有劣质塑料质感，有一定做旧，摇摇车上有五颜六色的彩灯闪烁，配上儿童音乐
+              </p>
+              <p>
+                整个儿童摇摇车的动态要用非线性动画，尽可能生动，秦始皇也跟着摇摇车的摇动前仰后合
+              </p>
+              <p>
+                场景在一个中国宫殿里，原本是皇位的地方替换成喜羊羊摇摇车，宫殿的建模尽可能精致细节，符合秦朝的风格
+              </p>
+              <p>
+                使用精致的渲染，可以加上路径追踪，高清材质，良好的环境光渲染和环境光闭塞
+              </p>
+              <p>整个风格有一种中式梦核的感觉</p>
+            </div>
+            <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <section class="content-section" aria-labelledby="variants-title">
+          <div class="content-heading">
+            <h2 id="variants-title">模型产物</h2>
+            <p>编译产物直接运行，原始源码完整保存在同一目录，方便同时评审视觉结果与技术实现。</p>
+          </div>
+
+          <article class="variant-row">
+            <figure class="variant-preview">
+              <img
+                src="gemini-4-neon/previews/emperor.png"
+                alt="秦始皇冕服与摇摇车近景"
+                width="1440"
+                height="900"
+                loading="lazy"
+              />
+              <figcaption>龙颜特写 · Gemini 4 Neon</figcaption>
+            </figure>
+
+            <div class="variant-copy">
+              <p class="section-kicker">Build 01 / playable</p>
+              <h3>Gemini 4 Neon</h3>
+              <p>
+                用 React 组织界面、Three.js 实时渲染场景，并用 Web Audio 合成怀旧儿歌。包含
+                4 个机位、3 档摇摆力度、投币动作、中式梦核调色以及路径追踪开关。
+              </p>
+              <dl class="theme-facts">
+                <div>
+                  <dt>源码</dt>
+                  <dd>React 19 · TypeScript · Three.js r187</dd>
+                </div>
+                <div>
+                  <dt>构建</dt>
+                  <dd>Vite production build · 相对路径资源</dd>
+                </div>
+                <div>
+                  <dt>交互</dt>
+                  <dd>拖拽旋转 · 滚轮缩放 · 投币 · 切换机位</dd>
+                </div>
+              </dl>
+              <div class="variant-actions">
+                <a class="button button-primary" href="gemini-4-neon/">打开编译产物</a>
+                <a
+                  class="button"
+                  href="https://github.com/ccreater222/webpage/tree/main/themes/qinshihuang-rocking-car/gemini-4-neon/source"
+                  >浏览源码目录</a
+                >
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="content-section" aria-labelledby="gallery-title">
+          <div class="content-heading">
+            <h2 id="gallery-title">场景切片</h2>
+            <p>来自该产物运行画面的三张记录：大殿、人物特写与摇摇车侧视。</p>
+          </div>
+
+          <div class="gallery-grid">
+            <figure>
+              <img
+                src="gemini-4-neon/previews/palace.png"
+                alt="秦宫大殿与喜羊羊摇摇车全景"
+                width="1440"
+                height="900"
+                loading="lazy"
+              />
+              <figcaption>大殿全景</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="gemini-4-neon/previews/emperor.png"
+                alt="秦始皇冕服近景"
+                width="1440"
+                height="900"
+                loading="lazy"
+              />
+              <figcaption>龙颜特写</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="gemini-4-neon/previews/ride.png"
+                alt="喜羊羊摇摇车与秦始皇侧面视角"
+                width="1440"
+                height="900"
+                loading="lazy"
+              />
+              <figcaption>摇摇车视角</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="content-section" aria-labelledby="build-title">
+          <div class="content-heading">
+            <h2 id="build-title">构建记录</h2>
+            <p>保留验证结果与复现命令，避免只留下一个无法解释来源的静态页面。</p>
+          </div>
+
+          <div class="build-notes">
+            <div>
+              <h3>ARCHIVE CHECK</h3>
+              <ul class="check-list">
+                <li>TypeScript 类型检查通过</li>
+                <li>4 / 4 运动学单元测试通过</li>
+                <li>Vite 生产构建通过，共 1684 个模块</li>
+                <li>Chromium 实机加载通过，WebGL 与交互栏正常</li>
+              </ul>
+            </div>
+            <div>
+              <h3>REBUILD</h3>
+              <pre><code>cd gemini-4-neon/source
+npm install --legacy-peer-deps
+npm run build -- --base=./
+rsync -a dist/ ../</code></pre>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer subpage-footer">
+        <span>Prompt 原样存档 · 构建经由人工验证</span>
+        <a href="../../">返回造梦样本</a>
+      </footer>
+    </div>
+  </body>
+</html>
