@@ -5,19 +5,32 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="秦始皇摇摇车：同一道 3D 场景 Prompt 的模型对比档案。收录六个模型的可运行构建、完整源码与验证记录。"
+      content="秦始皇摇摇车：同一道 3D 场景 Prompt 的模型对比档案。收录六个模型、七份可运行答卷、完整源码与验证记录。"
     />
     <meta name="theme-color" content="#130f0c" />
     <meta property="og:title" content="秦始皇摇摇车 · 造梦样本" />
     <meta
       property="og:description"
-      content="秦宫、冕服、做旧塑料与儿童彩灯：一道中式梦核 3D Prompt 的模型产物档案。"
+      content="秦宫、冕服、做旧塑料与儿童彩灯：一道中式梦核 3D Prompt，六个模型交回七份答卷。"
     />
     <meta
       property="og:image"
-      content="https://ccreater222.github.io/webpage/themes/qinshihuang-rocking-car/glm-5.4/previews/desktop.webp"
+      content="https://ccreater222.github.io/webpage/themes/qinshihuang-rocking-car/deepseek-v4.1-flash-dream-ride/previews/desktop.webp"
     />
     <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content="https://ccreater222.github.io/webpage/themes/qinshihuang-rocking-car/"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      as="image"
+      href="deepseek-v4.1-flash-dream-ride/previews/desktop.webp"
+      type="image/webp"
+      fetchpriority="high"
+    />
     <title>秦始皇摇摇车 · 造梦样本</title>
     <link rel="stylesheet" href="../../assets/site.css" />
     <script src="../../assets/site.js" defer></script>
@@ -47,35 +60,37 @@
             <p class="hero-kicker">Chinese dreamcore · 3D prompt</p>
             <h1 id="theme-title">秦始皇<span>摇摇车</span></h1>
             <p class="hero-lede">
-              一道把秦代宫廷、皇帝冕服、喜羊羊、劣质塑料、儿童彩灯与梦核氛围同时塞进画面的
-              Three.js Prompt。这里收录六个模型各自的回答：Gemini 4 Neon、Qwen4
-              35B-A3B、Hy4、DeepSeek V4.1 Flash、GLM 5.4 与 Kimi K3.1 Pro，都可以直接进入游玩。
+              一道把秦代宫廷、皇帝冕服、喜羊羊、劣质塑料与儿童彩灯塞进同一画面的 Three.js
+              Prompt。六个模型交出七份答卷，最新二稿《大秦梦核》还把真实路径追踪放进了浏览器。
             </p>
             <div class="hero-actions">
-              <a class="button button-primary" href="gemini-4-neon/">Gemini 4 Neon 实机</a>
-              <a class="button" href="qwen4-35b-a3b/">Qwen4 35B-A3B 实机</a>
-              <a class="button" href="#variants-title">浏览全部模型</a>
+              <a class="button button-primary" href="deepseek-v4.1-flash-dream-ride/"
+                >进入新稿《大秦梦核》</a
+              >
+              <a class="button" href="#release-title">浏览全部答卷</a>
             </div>
           </div>
 
           <figure class="hero-plate">
+            <span class="plate-badge">新稿</span>
             <img
-              src="glm-5.4/previews/desktop.webp"
-              alt="GLM 5.4 生成的秦宫夜景、秦始皇与喜羊羊摇摇车"
+              src="deepseek-v4.1-flash-dream-ride/previews/desktop.webp"
+              alt="《大秦梦核》月门机位：月洞门前，秦始皇坐在彩灯闪烁的喜羊羊摇摇车上。"
               width="1440"
               height="900"
+              fetchpriority="high"
             />
             <figcaption>
-              <span>投币运转 · GLM 5.4</span>
-              <span>1440 × 900</span>
+              <span>样本 07 · 《大秦梦核》</span>
+              <span>DeepSeek V4.1 Flash · 二稿</span>
             </figcaption>
           </figure>
         </section>
 
-        <dl class="specimen-meta" aria-label="样本元数据">
+        <dl class="specimen-meta">
           <div>
             <dt class="meta-key">Model</dt>
-            <dd><strong>6 个模型 · 6 份实现</strong></dd>
+            <dd><strong>6 个模型 · 7 份答卷</strong></dd>
           </div>
           <div>
             <dt class="meta-key">Runtime</dt>
@@ -83,11 +98,11 @@
           </div>
           <div>
             <dt class="meta-key">Deliverable</dt>
-            <dd><strong>6 个可交互构建</strong></dd>
+            <dd><strong>7 个可交互构建</strong></dd>
           </div>
           <div>
             <dt class="meta-key">Recorded</dt>
-            <dd><strong>2026.12 · max</strong></dd>
+            <dd><strong>2026.12 · 二稿</strong></dd>
           </div>
         </dl>
 
@@ -95,7 +110,7 @@
           <div class="content-heading">
             <h2 id="prompt-title">原始 Prompt</h2>
             <p>
-              每份产物都从这段文字开始。保留原样，不做润色，便于判断模型真正响应了哪些要求。
+              每份产物都从这段文字开始。保留原样，不做润色；七份答卷给出了七种侧重。
             </p>
           </div>
 
@@ -136,51 +151,155 @@
           </div>
         </section>
 
-        <section class="content-section" aria-labelledby="variants-title">
+        <section class="content-section" id="release" aria-labelledby="release-title">
           <div class="content-heading">
-            <h2 id="variants-title">模型产物</h2>
+            <h2 id="release-title">新稿 · 大秦梦核</h2>
             <p>
-              六个模型各自实现同一个世界。Gemini 交付编译后的 React 应用，其余模型均保留可运行构建、源码和
-              各自的技术记录。
+              <span class="nowrap">DeepSeek V4.1 Flash</span>
+              在同一道题上的第二份答卷。2026.12.14 在独立空目录中重新生成，把真实路径追踪、参数化人物与做旧塑料放进了一个可重建的
+              Vite 工程。
             </p>
           </div>
 
-          <div class="variant-stack">
-            <article class="variant-row">
+          <article class="release-feature">
+            <figure class="release-feature-visual">
+              <img
+                src="deepseek-v4.1-flash-dream-ride/previews/wide-clean.webp"
+                alt="《大秦梦核》全景：秦始皇坐在御座前的喜羊羊摇摇车上，背后是月洞门与巨大满月。"
+                width="1440"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>全景 · 御座前是一台摇摇车，并非龙椅</figcaption>
+            </figure>
+
+            <div class="release-feature-copy">
+              <p class="release-model">样本 07 / DeepSeek V4.1 Flash · 二稿</p>
+              <h3>大秦梦核<span>始皇喜羊羊御座</span></h3>
+              <p class="release-lead">
+                咸阳宫，子时。原本摆着龙椅的御座台上停着一台掉漆、积灰、彩灯乱闪的喜羊羊投币摇摇车。始皇帝戴着十二旒冕冠，随廉价喇叭里的儿童音乐前仰后合；空殿里只有一轮过大的满月从月洞门照进来。
+              </p>
+              <dl class="release-facts">
+                <div>
+                  <dt>人物</dt>
+                  <dd>
+                    约 7 万三角面的连续塑形头部，真实眼裂、独立眼球与眼睑，78
+                    根眉发；冕旒、组玉佩、佩剑与翘头履逐件建模。
+                  </dd>
+                </div>
+                <div>
+                  <dt>摇摇车</dt>
+                  <dd>
+                    20 组五色 LED、三只变色点光源；泛黄、污渍、划痕、掉漆与手写告示共用一套做旧塑料生成器。
+                  </dd>
+                </div>
+                <div>
+                  <dt>声与动</dt>
+                  <dd>
+                    原创 16 小节五声童谣，132 BPM，与灯串共拍；冕旒、须髯、袖摆、玉佩各自带欠阻尼跟随。
+                  </dd>
+                </div>
+                <div>
+                  <dt>渲染</dt>
+                  <dd>
+                    实时 GTAO、Bloom、平面反射与体积光；点「胶片」可切换到 MIS、6
+                    次反弹的渐进路径追踪，并随时返回。
+                  </dd>
+                </div>
+              </dl>
+              <div class="release-actions">
+                <a class="button button-primary" href="deepseek-v4.1-flash-dream-ride/"
+                  >打开《大秦梦核》</a
+                >
+                <a class="button" href="deepseek-v4.1-flash-dream-ride/RUN.md">运行记录</a>
+                <a
+                  class="button"
+                  href="https://github.com/ccreater222/webpage/tree/main/themes/qinshihuang-rocking-car/deepseek-v4.1-flash-dream-ride"
+                  >源码与测试</a
+                >
+              </div>
+            </div>
+          </article>
+
+          <div class="gallery-grid release-gallery">
+            <figure>
+              <img
+                src="deepseek-v4.1-flash-dream-ride/previews/film.webp"
+                alt="《大秦梦核》胶片模式：路径追踪正在逐步显影秦宫与摇摇车。"
+                width="1600"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>胶片模式 · 路径追踪显影</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="deepseek-v4.1-flash-dream-ride/previews/closeup-clean.webp"
+                alt="秦始皇冕冠、十二旒珠帘与须髯的近景。"
+                width="1440"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>御颜 · 冕旒与须髯</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="deepseek-v4.1-flash-dream-ride/previews/gate.webp"
+                alt="《大秦梦核》月门机位：空殿、青铜鼎、秦俑与满月。"
+                width="1440"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>月门 · 空殿与满月</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="content-section" aria-labelledby="variants-title">
+          <div class="content-heading">
+            <h2 id="variants-title">六份首轮答卷</h2>
+            <p>
+              同题首轮的六份答卷。DeepSeek V4.1 Flash 的初稿《永夜宫 · 始皇投币》也在其中，正好与上方二稿对照。
+            </p>
+          </div>
+
+          <div class="variant-comparison">
+            <article class="variant-card">
               <figure class="variant-preview">
                 <img
                   src="gemini-4-neon/previews/emperor.png"
-                  alt="秦始皇冕服与摇摇车近景"
+                  alt="Gemini 4 Neon 生成的秦始皇冕服与摇摇车近景。"
                   width="1440"
                   height="900"
                   loading="lazy"
+                  decoding="async"
                 />
                 <figcaption>龙颜特写 · Gemini 4 Neon</figcaption>
               </figure>
-
-              <div class="variant-copy">
-                <p class="section-kicker">Build 01 / playable</p>
+              <div class="variant-card-body">
+                <p class="section-kicker">答卷 01</p>
                 <h3>Gemini 4 Neon</h3>
-                <p>
-                  用 React 组织界面、Three.js 实时渲染场景，并用 Web Audio 合成怀旧儿歌。包含
-                  4 个机位、3 档摇摆力度、投币动作、中式梦核调色以及路径追踪开关。
+                <p class="variant-work">《咸阳梦核 · 始皇摇摇车》</p>
+                <p class="variant-description">
+                  用 React 组织界面、Three.js 实时渲染场景，并用 Web Audio 合成怀旧儿歌。包含 4
+                  个机位、3 档摇摆力度、投币动作、中式梦核调色以及路径追踪开关。
                 </p>
                 <dl class="theme-facts">
                   <div>
-                    <dt>源码</dt>
+                    <dt>技术</dt>
                     <dd>React 19 · TypeScript · Three.js r187</dd>
                   </div>
                   <div>
-                    <dt>构建</dt>
-                    <dd>Vite production build · 相对路径资源</dd>
-                  </div>
-                  <div>
                     <dt>交互</dt>
-                    <dd>拖拽旋转 · 滚轮缩放 · 投币 · 切换机位</dd>
+                    <dd>拖拽旋转 · 滚轮缩放 · 投币 · 4 机位</dd>
                   </div>
                 </dl>
-                <div class="variant-actions">
-                  <a class="button button-primary" href="gemini-4-neon/">打开编译产物</a>
+                <div class="variant-card-actions">
+                  <a class="button button-primary" href="gemini-4-neon/">打开实机</a>
                   <a
                     class="button"
                     href="https://github.com/ccreater222/webpage/tree/main/themes/qinshihuang-rocking-car/gemini-4-neon/source"
@@ -190,41 +309,37 @@
               </div>
             </article>
 
-            <article class="variant-row">
+            <article class="variant-card">
               <figure class="variant-preview">
                 <img
                   src="qwen4-35b-a3b/previews/wide.webp"
-                  alt="Qwen4 生成的秦宫、秦始皇与喜羊羊摇摇车场景"
+                  alt="Qwen4 生成的秦宫、秦始皇与喜羊羊摇摇车场景。"
                   width="1280"
                   height="577"
                   loading="lazy"
+                  decoding="async"
                 />
                 <figcaption>秦梦场景 · Qwen4 35B-A3B</figcaption>
               </figure>
-
-              <div class="variant-copy">
-                <p class="section-kicker">Build 02 / single file</p>
+              <div class="variant-card-body">
+                <p class="section-kicker">答卷 02</p>
                 <h3>Qwen4 35B-A3B</h3>
-                <p>
-                  没有构建步骤，也没有单独的源码目录：112 KB 的 HTML
-                  同时保存场景代码、着色器、纹理生成与 Web Audio 音乐。Three.js
-                  从 jsDelivr 加载，失败时自动切换备用 CDN。
+                <p class="variant-work">《秦 · 梦》</p>
+                <p class="variant-description">
+                  没有构建步骤，也没有单独的源码目录：112 KB 的 HTML 同时保存场景代码、着色器、纹理生成与
+                  Web Audio 音乐。Three.js 从 jsDelivr 加载，失败时自动切换备用 CDN。
                 </p>
                 <dl class="theme-facts">
                   <div>
-                    <dt>源码</dt>
-                    <dd>单文件 HTML · 内联程序化建模</dd>
-                  </div>
-                  <div>
-                    <dt>构建</dt>
-                    <dd>无需构建 · Three.js 0.160 CDN</dd>
+                    <dt>技术</dt>
+                    <dd>单文件 HTML · Three.js 0.160 CDN</dd>
                   </div>
                   <div>
                     <dt>交互</dt>
                     <dd>入梦启动 · 拖拽 · 滚轮 · M 静音</dd>
                   </div>
                 </dl>
-                <div class="variant-actions">
+                <div class="variant-card-actions">
                   <a class="button button-primary" href="qwen4-35b-a3b/">打开单文件产物</a>
                   <a
                     class="button"
@@ -234,247 +349,250 @@
                 </div>
               </div>
             </article>
-          </div>
 
-          <div class="variant-comparison">
-              <article class="variant-card">
-                <figure class="variant-preview">
-                  <img
-                    src="hy4/previews/desktop.webp"
-                    alt="Hy4 生成的秦宫、秦始皇与喜羊羊摇摇车"
-                    width="1440"
-                    height="900"
-                    loading="lazy"
-                  />
-                  <figcaption>投币运转 · Hy4</figcaption>
-                </figure>
-                <div class="variant-card-body">
-                  <p class="section-kicker">Build 03 / max reasoning</p>
-                  <h3>Hy4</h3>
-                  <p>
-                    把整套场景压进一个 808 KiB 自包含 HTML，离线也可运行。秦宫构件、雕塑化冕冠人物与
-                    59 颗彩灯层次最清楚，前后景关系也最稳定。
-                  </p>
-                  <dl class="theme-facts">
-                    <div>
-                      <dt>交付</dt>
-                      <dd>单文件 · 零 CDN</dd>
-                    </div>
-                    <div>
-                      <dt>渲染</dt>
-                      <dd>Three.js r160 · SSAO + Bloom</dd>
-                    </div>
-                  </dl>
-                  <div class="variant-card-actions">
-                    <a class="button button-primary" href="hy4/">打开实机</a>
-                    <a class="button" href="hy4/RUN.md">运行记录</a>
-                    <a
-                      class="button"
-                      href="https://github.com/ccreater222/webpage/tree/main/themes/qinshihuang-rocking-car/hy4"
-                      >源码</a
-                    >
+            <article class="variant-card">
+              <figure class="variant-preview">
+                <img
+                  src="hy4/previews/desktop.webp"
+                  alt="Hy4 生成的秦宫、秦始皇与喜羊羊摇摇车。"
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>投币运转 · Hy4</figcaption>
+              </figure>
+              <div class="variant-card-body">
+                <p class="section-kicker">答卷 03</p>
+                <h3>Hy4</h3>
+                <p class="variant-work">《秦 · 喜羊羊摇摇车》</p>
+                <p class="variant-description">
+                  把整套场景压进一个 808 KiB 自包含 HTML，离线也可运行。秦宫构件、雕塑化冕冠人物与 59
+                  颗彩灯层次清楚，前后景关系稳定。
+                </p>
+                <dl class="theme-facts">
+                  <div>
+                    <dt>交付</dt>
+                    <dd>离线单文件 · 零 CDN</dd>
                   </div>
+                  <div>
+                    <dt>渲染</dt>
+                    <dd>Three.js r160 · SSAO + Bloom</dd>
+                  </div>
+                </dl>
+                <div class="variant-card-actions">
+                  <a class="button button-primary" href="hy4/">打开实机</a>
+                  <a class="button" href="hy4/RUN.md">运行记录</a>
+                  <a
+                    class="button"
+                    href="https://github.com/ccreater222/webpage/tree/main/themes/qinshihuang-rocking-car/hy4"
+                    >源码</a
+                  >
                 </div>
-              </article>
+              </div>
+            </article>
 
-              <article class="variant-card">
-                <figure class="variant-preview">
-                  <img
-                    src="deepseek-v4.1-flash/previews/desktop.webp"
-                    alt="DeepSeek V4.1 Flash 生成的月洞门秦宫与摇摇车"
-                    width="1440"
-                    height="900"
-                    loading="lazy"
-                  />
-                  <figcaption>月洞门夜景 · DeepSeek V4.1 Flash</figcaption>
-                </figure>
-                <div class="variant-card-body">
-                  <p class="section-kicker">Build 04 / max reasoning</p>
-                  <h3>DeepSeek<br />V4.1 Flash</h3>
-                  <p>
-                    用月洞门、屏风与铜炉围出一座夜色电影棚。1546 个 Mesh、约 48.9
-                    万三角面，彩灯、机械声和合成童谣都由一条启动按钮接管。
-                  </p>
-                  <dl class="theme-facts">
-                    <div>
-                      <dt>交付</dt>
-                      <dd>179 KiB · 源码分离</dd>
-                    </div>
-                    <div>
-                      <dt>渲染</dt>
-                      <dd>Three.js r170 · SSAO + Bloom</dd>
-                    </div>
-                  </dl>
-                  <div class="variant-card-actions">
-                    <a class="button button-primary" href="deepseek-v4.1-flash/">打开实机</a>
-                    <a class="button" href="deepseek-v4.1-flash/RUN.md">运行记录</a>
-                    <a
-                      class="button"
-                      href="https://github.com/ccreater222/webpage/tree/main/themes/qinshihuang-rocking-car/deepseek-v4.1-flash"
-                      >源码</a
-                    >
+            <article class="variant-card">
+              <figure class="variant-preview">
+                <img
+                  src="deepseek-v4.1-flash/previews/desktop.webp"
+                  alt="DeepSeek V4.1 Flash 初稿生成的月洞门秦宫与摇摇车。"
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>月洞门夜景 · 初稿</figcaption>
+              </figure>
+              <div class="variant-card-body">
+                <p class="section-kicker">答卷 04 / 初稿</p>
+                <h3>DeepSeek<br />V4.1 Flash</h3>
+                <p class="variant-work">《永夜宫 · 始皇投币》</p>
+                <p class="variant-description">
+                  用月洞门、屏风与铜炉围出一座夜色电影棚。1546 个 Mesh、约 48.9 万三角面，彩灯、机械声和合成童谣都由一条启动按钮接管。
+                </p>
+                <dl class="theme-facts">
+                  <div>
+                    <dt>交付</dt>
+                    <dd>179 KiB · 源码分离</dd>
                   </div>
+                  <div>
+                    <dt>渲染</dt>
+                    <dd>Three.js r170 · SSAO + Bloom</dd>
+                  </div>
+                </dl>
+                <div class="variant-card-actions">
+                  <a class="button button-primary" href="deepseek-v4.1-flash/">打开实机</a>
+                  <a class="button" href="deepseek-v4.1-flash/RUN.md">运行记录</a>
+                  <a
+                    class="button"
+                    href="https://github.com/ccreater222/webpage/tree/main/themes/qinshihuang-rocking-car/deepseek-v4.1-flash"
+                    >源码</a
+                  >
                 </div>
-              </article>
+              </div>
+            </article>
 
-              <article class="variant-card">
-                <figure class="variant-preview">
-                  <img
-                    src="glm-5.4/previews/desktop.webp"
-                    alt="GLM 5.4 生成的中式梦核秦宫舞台"
-                    width="1440"
-                    height="900"
-                    loading="lazy"
-                  />
-                  <figcaption>舞台装置 · GLM 5.4</figcaption>
-                </figure>
-                <div class="variant-card-body">
-                  <p class="section-kicker">Build 05 / max reasoning</p>
-                  <h3>GLM 5.4</h3>
-                  <p>
-                    将御座替换成一座霓虹摇摇车舞台，GTAO、Bloom 与自研梦核后处理叠出颗粒和暗角。
-                    52 颗可编程灯支持追光、碎星、彩虹与爆闪。
-                  </p>
-                  <dl class="theme-facts">
-                    <div>
-                      <dt>交付</dt>
-                      <dd>785 KiB · 离线单文件</dd>
-                    </div>
-                    <div>
-                      <dt>渲染</dt>
-                      <dd>Three.js r169 · GTAO + DreamShader</dd>
-                    </div>
-                  </dl>
-                  <div class="variant-card-actions">
-                    <a class="button button-primary" href="glm-5.4/">打开实机</a>
-                    <a class="button" href="glm-5.4/RUN.md">运行记录</a>
-                    <a
-                      class="button"
-                      href="https://github.com/ccreater222/webpage/tree/main/themes/qinshihuang-rocking-car/glm-5.4"
-                      >源码</a
-                    >
+            <article class="variant-card">
+              <figure class="variant-preview">
+                <img
+                  src="glm-5.4/previews/desktop.webp"
+                  alt="GLM 5.4 生成的中式梦核秦宫舞台。"
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>舞台装置 · GLM 5.4</figcaption>
+              </figure>
+              <div class="variant-card-body">
+                <p class="section-kicker">答卷 05</p>
+                <h3>GLM 5.4</h3>
+                <p class="variant-work">《秦皇摇摇 · 梦核秦宫》</p>
+                <p class="variant-description">
+                  将御座替换成一座霓虹摇摇车舞台，GTAO、Bloom 与自研梦核后处理叠出颗粒和暗角。52
+                  颗可编程灯支持追光、碎星、彩虹与爆闪。
+                </p>
+                <dl class="theme-facts">
+                  <div>
+                    <dt>交付</dt>
+                    <dd>785 KiB · 离线单文件</dd>
                   </div>
+                  <div>
+                    <dt>渲染</dt>
+                    <dd>Three.js r169 · GTAO + DreamShader</dd>
+                  </div>
+                </dl>
+                <div class="variant-card-actions">
+                  <a class="button button-primary" href="glm-5.4/">打开实机</a>
+                  <a class="button" href="glm-5.4/RUN.md">运行记录</a>
+                  <a
+                    class="button"
+                    href="https://github.com/ccreater222/webpage/tree/main/themes/qinshihuang-rocking-car/glm-5.4"
+                    >源码</a
+                  >
                 </div>
-              </article>
+              </div>
+            </article>
 
-              <article class="variant-card">
-                <figure class="variant-preview">
-                  <img
-                    src="kimi-k3.1-pro/previews/desktop.webp"
-                    alt="Kimi K3.1 Pro 生成的帝囿秦宫与喜羊羊摇摇车"
-                    width="1280"
-                    height="800"
-                    loading="lazy"
-                  />
-                  <figcaption>帝囿 · Kimi K3.1 Pro</figcaption>
-                </figure>
-                <div class="variant-card-body">
-                  <p class="section-kicker">Build 06 / max reasoning</p>
-                  <h3>Kimi K3.1 Pro</h3>
-                  <p>
-                    以「帝囿」为题组织界面与镜头语言，1392 个 Mesh、约 59.7
-                    万面，GTAO、胶片颗粒和「近观帝王」视角让场景更像一件梦境装置。
-                  </p>
-                  <dl class="theme-facts">
-                    <div>
-                      <dt>交付</dt>
-                      <dd>64 KiB · 源码与测试</dd>
-                    </div>
-                    <div>
-                      <dt>渲染</dt>
-                      <dd>Three.js r170 · GTAO + 胶片后处理</dd>
-                    </div>
-                  </dl>
-                  <div class="variant-card-actions">
-                    <a class="button button-primary" href="kimi-k3.1-pro/">打开实机</a>
-                    <a class="button" href="kimi-k3.1-pro/RUN.md">运行记录</a>
-                    <a
-                      class="button"
-                      href="https://github.com/ccreater222/webpage/tree/main/themes/qinshihuang-rocking-car/kimi-k3.1-pro"
-                      >源码</a
-                    >
+            <article class="variant-card">
+              <figure class="variant-preview">
+                <img
+                  src="kimi-k3.1-pro/previews/desktop.webp"
+                  alt="Kimi K3.1 Pro 生成的帝囿秦宫与喜羊羊摇摇车。"
+                  width="1280"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>帝囿 · Kimi K3.1 Pro</figcaption>
+              </figure>
+              <div class="variant-card-body">
+                <p class="section-kicker">答卷 06</p>
+                <h3>Kimi K3.1 Pro</h3>
+                <p class="variant-work">《帝囿 · The Imperial Playground》</p>
+                <p class="variant-description">
+                  以「帝囿」为题组织界面与镜头语言，1392 个 Mesh、约 59.7
+                  万面，GTAO、胶片颗粒和「近观帝王」视角让场景更像一件梦境装置。
+                </p>
+                <dl class="theme-facts">
+                  <div>
+                    <dt>交付</dt>
+                    <dd>约 64 KiB · 源码与测试</dd>
                   </div>
+                  <div>
+                    <dt>渲染</dt>
+                    <dd>Three.js r170 · GTAO + 胶片后处理</dd>
+                  </div>
+                </dl>
+                <div class="variant-card-actions">
+                  <a class="button button-primary" href="kimi-k3.1-pro/">打开实机</a>
+                  <a class="button" href="kimi-k3.1-pro/RUN.md">运行记录</a>
+                  <a
+                    class="button"
+                    href="https://github.com/ccreater222/webpage/tree/main/themes/qinshihuang-rocking-car/kimi-k3.1-pro"
+                    >源码</a
+                  >
                 </div>
-              </article>
+              </div>
+            </article>
           </div>
         </section>
 
-        <section class="content-section" aria-labelledby="gallery-title">
+        <section class="content-section" aria-labelledby="slices-title">
           <div class="content-heading">
-            <h2 id="gallery-title">Gemini 场景切片</h2>
-            <p>来自 Gemini 4 Neon 运行画面的三张记录：大殿、人物特写与摇摇车侧视。</p>
+            <h2 id="slices-title">其它画面切片</h2>
+            <p>
+              Gemini 4 Neon 与 Qwen4 的另外六个机位，用来补充首轮答卷的空间与材质观察。
+            </p>
           </div>
 
-          <div class="gallery-grid">
+          <div class="slice-grid">
             <figure>
               <img
                 src="gemini-4-neon/previews/palace.png"
-                alt="秦宫大殿与喜羊羊摇摇车全景"
+                alt="Gemini 4 Neon 的秦宫大殿与摇摇车全景。"
                 width="1440"
                 height="900"
                 loading="lazy"
+                decoding="async"
               />
-              <figcaption>大殿全景</figcaption>
+              <figcaption>Gemini · 大殿全景</figcaption>
             </figure>
             <figure>
               <img
                 src="gemini-4-neon/previews/emperor.png"
-                alt="秦始皇冕服近景"
+                alt="Gemini 4 Neon 的秦始皇冕服近景。"
                 width="1440"
                 height="900"
                 loading="lazy"
+                decoding="async"
               />
-              <figcaption>龙颜特写</figcaption>
+              <figcaption>Gemini · 龙颜特写</figcaption>
             </figure>
             <figure>
               <img
                 src="gemini-4-neon/previews/ride.png"
-                alt="喜羊羊摇摇车与秦始皇侧面视角"
+                alt="Gemini 4 Neon 的摇摇车侧视。"
                 width="1440"
                 height="900"
                 loading="lazy"
+                decoding="async"
               />
-              <figcaption>摇摇车视角</figcaption>
+              <figcaption>Gemini · 摇摇车视角</figcaption>
             </figure>
-          </div>
-        </section>
-
-        <section class="content-section" aria-labelledby="qwen-gallery-title">
-          <div class="content-heading">
-            <h2 id="qwen-gallery-title">Qwen4 场景切片</h2>
-            <p>Qwen4 的单文件运行画面：大殿全景、冕服近景与默认机位。</p>
-          </div>
-
-          <div class="gallery-grid">
             <figure>
               <img
                 src="qwen4-35b-a3b/previews/wide.webp"
-                alt="Qwen4 生成的秦宫大殿与摇摇车全景"
+                alt="Qwen4 的秦宫大殿与摇摇车全景。"
                 width="1280"
                 height="577"
                 loading="lazy"
+                decoding="async"
               />
-              <figcaption>大殿全景</figcaption>
+              <figcaption>Qwen4 · 大殿全景</figcaption>
             </figure>
             <figure>
               <img
                 src="qwen4-35b-a3b/previews/closeup.webp"
-                alt="Qwen4 生成的秦始皇冕服近景"
+                alt="Qwen4 的秦始皇冕服近景。"
                 width="1280"
                 height="577"
                 loading="lazy"
+                decoding="async"
               />
-              <figcaption>冕服近景</figcaption>
+              <figcaption>Qwen4 · 冕服近景</figcaption>
             </figure>
             <figure>
               <img
                 src="qwen4-35b-a3b/previews/scene.webp"
-                alt="Qwen4 生成的默认机位场景"
+                alt="Qwen4 的默认机位场景。"
                 width="1280"
                 height="577"
                 loading="lazy"
+                decoding="async"
               />
-              <figcaption>默认机位</figcaption>
+              <figcaption>Qwen4 · 默认机位</figcaption>
             </figure>
           </div>
         </section>
@@ -489,13 +607,18 @@
             <div>
               <h3>ARCHIVE CHECK</h3>
               <ul class="check-list">
-                <li>Gemini：类型检查、4 / 4 单元测试与 Vite 构建通过</li>
-                <li>Gemini：Chromium 实机加载通过，WebGL 与交互栏正常</li>
-                <li>Qwen4：CDN 资源全部返回 200，Three.js 场景正常启动</li>
-                <li>Qwen4：入场、音乐、HUD 与移动端 Canvas 重排通过</li>
-                <li>Hy4 / DeepSeek / GLM / Kimi：独立目录生成，源码未交叉引用或共享</li>
-                <li>Hy4 / DeepSeek / GLM / Kimi：桌面与 390 × 844 实机加载通过，无致命控制台错误</li>
-                <li>Hy4 / DeepSeek / GLM / Kimi：Web Audio、彩灯、镜头与非线性摇动均可触发</li>
+                <li>Gemini：类型检查、4 / 4 单元测试与 Vite 构建通过，Chromium 实机加载正常</li>
+                <li>Qwen4：CDN 资源全部返回 200；入场、音乐、HUD 与移动端 Canvas 重排通过</li>
+                <li>
+                  Hy4 / DeepSeek 初稿 / GLM / Kimi：独立目录生成，桌面与 390 × 844 实机加载通过，无致命控制台错误
+                </li>
+                <li>
+                  Hy4 / DeepSeek 初稿 / GLM / Kimi：Web Audio、彩灯、镜头与非线性摇动均可触发
+                </li>
+                <li>
+                  大秦梦核（二稿）：12 / 12 单元测试与生产构建通过；五机位、音乐、路径追踪进入 / 退出及竖屏布局通过
+                </li>
+                <li>构建资源全部使用相对路径，可直接部署在 GitHub Pages 子目录</li>
               </ul>
             </div>
             <div>
@@ -505,17 +628,23 @@ npm install --legacy-peer-deps
 npm run build -- --base=./
 rsync -a dist/ ../
 
-cd ../../hy4 && npm install && npm run build
-cd ../deepseek-v4.1-flash && npm install && npm run build
-cd ../glm-5.4 && npm install && npm run build
-# kimi-k3.1-pro 无需构建，直接访问 index.html</code></pre>
+cd ../../hy4 &amp;&amp; npm install &amp;&amp; npm run build
+cd ../deepseek-v4.1-flash &amp;&amp; npm install &amp;&amp; npm run build
+cd ../glm-5.4 &amp;&amp; npm install &amp;&amp; npm run build
+
+# 二稿 · 大秦梦核（Vite 工程，产物在 source/dist/）
+cd ../deepseek-v4.1-flash-dream-ride/source
+npm install &amp;&amp; npm test &amp;&amp; npm run build
+rsync -a dist/ ../
+
+# kimi-k3.1-pro 与 qwen4-35b-a3b 无需构建，直接访问 index.html</code></pre>
             </div>
           </div>
         </section>
       </main>
 
       <footer class="site-footer subpage-footer">
-        <span>Prompt 原样存档 · 六个模型独立实测</span>
+        <span>Prompt 原样存档 · 六个模型，七份答卷</span>
         <a href="../../">返回造梦样本</a>
       </footer>
     </div>

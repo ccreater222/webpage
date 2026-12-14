@@ -5,12 +5,32 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="同一道 Prompt 交给不同大模型：收集可直接运行的生成结果、原始源码与构建记录。"
+      content="同一道 Prompt 交给六个大模型：收集七份可直接运行的生成结果、原始源码与构建记录。"
     />
     <meta name="theme-color" content="#130f0c" />
-    <title>造梦样本 · ccreater222</title>
+    <meta property="og:title" content="造梦样本 · 同题异梦的模型 Prompt 档案" />
+    <meta
+      property="og:description"
+      content="同一道 Prompt，六个模型，七份答卷。秦宫、冕服、旧塑料与儿童彩灯，把审美、完成度与技术选择摆在一起。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ccreater222.github.io/webpage/" />
+    <meta
+      property="og:image"
+      content="https://ccreater222.github.io/webpage/themes/qinshihuang-rocking-car/deepseek-v4.1-flash-dream-ride/previews/desktop.webp"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      as="image"
+      href="themes/qinshihuang-rocking-car/deepseek-v4.1-flash-dream-ride/previews/wide-clean.webp"
+      type="image/webp"
+      fetchpriority="high"
+    />
     <link rel="stylesheet" href="assets/site.css" />
     <script src="assets/site.js" defer></script>
+    <title>造梦样本 · 同题异梦的模型 Prompt 档案</title>
   </head>
   <body>
     <a class="skip-link" href="#main">跳到主要内容</a>
@@ -23,6 +43,7 @@
         <p class="site-context">Prompt comparison archive</p>
         <nav class="site-nav" aria-label="主导航">
           <a href="#themes">主题</a>
+          <a href="#release">新稿</a>
           <a href="https://github.com/ccreater222/webpage">GitHub</a>
         </nav>
       </header>
@@ -36,32 +57,64 @@
               <span>样 本</span>
             </h1>
             <p class="hero-lede">
-              把同一道 Prompt 交给不同的大模型。这里保存它们各自造出的世界、原始源码与可运行构建，让审美、完成度和技术选择都能被直接比较。
+              把同一道 Prompt 交给不同的大模型。这里保存它们各自造出的世界、原始源码与可运行构建——六个模型，七份答卷，连同各自的技术选择，都摆在一起比较。
             </p>
+            <div class="hero-actions">
+              <a
+                class="button button-primary"
+                href="themes/qinshihuang-rocking-car/deepseek-v4.1-flash-dream-ride/"
+                >进入新稿《大秦梦核》</a
+              >
+              <a class="button" href="#themes">查看主题档案</a>
+            </div>
           </div>
 
-          <aside class="hero-note" aria-label="档案说明">
-            <span class="seal" aria-hidden="true">壹</span>
-            <p>
-              当前收录 1 个场景主题，6 份模型产物。所有实机均由浏览器中的 Three.js
-              与 Web Audio 实时驱动。
-            </p>
-            <dl>
-              <div>
-                <dt>评审方式</dt>
-                <dd>直接运行</dd>
-              </div>
-              <div>
-                <dt>源码状态</dt>
-                <dd>完整保留</dd>
-              </div>
-              <div>
-                <dt>最近更新</dt>
-                <dd>2026.12</dd>
-              </div>
-            </dl>
-          </aside>
+          <a
+            class="release-card"
+            id="release"
+            href="themes/qinshihuang-rocking-car/deepseek-v4.1-flash-dream-ride/"
+            aria-label="查看 DeepSeek V4.1 Flash 二稿：大秦梦核，始皇喜羊羊御座"
+          >
+            <span class="release-visual">
+              <span class="release-flag">新稿</span>
+              <img
+                src="themes/qinshihuang-rocking-car/deepseek-v4.1-flash-dream-ride/previews/wide-clean.webp"
+                alt="月洞门前，秦始皇坐在彩灯闪烁的喜羊羊摇摇车上，御座前是一轮巨大的满月。"
+                width="1440"
+                height="900"
+                fetchpriority="high"
+              />
+            </span>
+            <span class="release-body">
+              <span class="release-seal" aria-hidden="true">秦</span>
+              <span class="release-copy">
+                <span class="release-model">DeepSeek V4.1 Flash · 二稿 / 样本 07</span>
+                <strong class="release-title">大秦梦核</strong>
+                <span class="release-subtitle">始皇喜羊羊御座</span>
+              </span>
+              <span class="release-enter">入殿</span>
+            </span>
+          </a>
         </section>
+
+        <dl class="specimen-meta home-meta">
+          <div>
+            <dt class="meta-key">Theme</dt>
+            <dd><strong>01 个主题</strong></dd>
+          </div>
+          <div>
+            <dt class="meta-key">Models</dt>
+            <dd><strong>06 个模型</strong></dd>
+          </div>
+          <div>
+            <dt class="meta-key">Answers</dt>
+            <dd><strong>07 份答卷</strong></dd>
+          </div>
+          <div>
+            <dt class="meta-key">Updated</dt>
+            <dd><strong>2026.12</strong></dd>
+          </div>
+        </dl>
 
         <section id="themes" aria-labelledby="themes-title">
           <div class="section-rule">
@@ -71,7 +124,7 @@
           <a
             class="theme-feature"
             href="themes/qinshihuang-rocking-car/"
-            aria-label="查看秦始皇摇摇车主题与六个模型实机"
+            aria-label="查看秦始皇摇摇车主题与七份模型答卷"
           >
             <figure class="theme-visual">
               <img
@@ -79,18 +132,23 @@
                 alt="秦始皇坐在喜羊羊摇摇车上，场景位于夜色中的中式宫殿"
                 width="1440"
                 height="900"
+                loading="lazy"
+                decoding="async"
               />
               <span class="theme-number" aria-hidden="true">01</span>
             </figure>
 
             <div class="theme-body">
-              <p class="theme-count">Test theme / 001</p>
+              <p class="theme-count">主题档案 / 001</p>
               <div>
                 <h2>秦始皇<br />摇摇车</h2>
                 <p class="theme-summary">
-                  秦宫、冕服、做旧塑料与儿童彩灯被塞进同一个中式梦核现场。一个要求极高的 3D
-                  场景 Prompt，现有 Gemini 4 Neon、Qwen4、Hy4、DeepSeek V4.1 Flash、GLM 5.4 与
-                  Kimi K3.1 Pro 六份答案。
+                  秦宫、冕服、做旧塑料与儿童彩灯被塞进同一个中式梦核现场。六种模型交回七份答卷：<span
+                    class="nowrap"
+                    >DeepSeek V4.1 Flash</span
+                  >
+                  在首轮《永夜宫》之后又交回《大秦梦核》；Gemini 4 Neon、Qwen4、Hy4、GLM 5.4 与 Kimi
+                  K3.1 Pro 各自给出了不同侧重。
                 </p>
               </div>
 
@@ -101,15 +159,15 @@
                     <dd>Gemini / Qwen4 / Hy4 / DeepSeek / GLM / Kimi</dd>
                   </div>
                   <div>
-                    <dt>产物</dt>
-                    <dd>Three.js 可交互构建</dd>
+                    <dt>答卷</dt>
+                    <dd>7 份可交互构建</dd>
                   </div>
                   <div>
                     <dt>内容</dt>
-                    <dd>Prompt · 6 个实机 · 源码 · 截图</dd>
+                    <dd>Prompt · 7 个实机 · 源码 · 截图</dd>
                   </div>
                 </dl>
-                <span class="text-link">查看主题与六个实机</span>
+                <span class="text-link">查看主题与七份答卷</span>
               </div>
             </div>
           </a>
