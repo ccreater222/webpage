@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#070504" />
+    <meta
+      name="description"
+      content="大秦梦核 · 始皇喜羊羊御座：一座空荡的咸阳宫，轮到喜羊羊摇摇车坐上御座。Three.js 实时梦境，含路径追踪胶片模式。"
+    />
+    <title>大秦梦核 · 始皇喜羊羊御座</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23a51f18'/%3E%3Ctext x='32' y='47' font-size='42' text-anchor='middle' fill='%23f4e6cd' font-family='serif'%3E秦%3C/text%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <main id="app">
+      <canvas
+        id="scene"
+        aria-label="三维场景：秦宫御座之上，秦始皇坐在喜羊羊儿童摇摇车上随乐摇摆，头顶是一轮巨大的满月。"
+      ></canvas>
+
+      <div class="film-look" aria-hidden="true"></div>
+      <div class="top-shade" aria-hidden="true"></div>
+      <div class="bottom-shade" aria-hidden="true"></div>
+
+      <header class="brand" aria-label="作品标题">
+        <div class="seal-mark" aria-hidden="true"><span>秦</span></div>
+        <div class="brand-titles">
+          <h1 class="brand-title">大秦梦核</h1>
+          <p class="brand-sub">始皇喜羊羊御座</p>
+        </div>
+        <p class="brand-date">咸阳宫<br />子夜 · 御座显灵</p>
+      </header>
+
+      <div class="controls" role="group" aria-label="体验控制">
+        <button id="musicBtn" class="seal-button" type="button" aria-pressed="false">
+          <span class="seal-glyph" aria-hidden="true">乐</span>
+          <span class="btn-text"><b>御乐</b><em id="musicState">未启</em></span>
+        </button>
+        <button id="filmBtn" class="seal-button" type="button" aria-pressed="false">
+          <span class="seal-glyph" aria-hidden="true">胶</span>
+          <span class="btn-text"><b>胶片</b><em id="filmState">路径追踪</em></span>
+        </button>
+      </div>
+
+      <nav class="shots" aria-label="镜头">
+        <button type="button" data-preset="wide" aria-current="true">全景</button>
+        <button type="button" data-preset="throne">御座</button>
+        <button type="button" data-preset="face">御颜</button>
+        <button type="button" data-preset="gate">月门</button>
+        <button type="button" data-preset="robe">侧影</button>
+      </nav>
+
+      <p class="hint" id="hint">拖拽环视 · 滚轮远近 · 双击复位</p>
+
+      <button class="audio-toast" id="audioToast" type="button">
+        <span class="toast-note" aria-hidden="true">♪</span>
+        <span>轻触画面，唤醒御乐</span>
+      </button>
+
+      <div class="film-hud" id="filmHud" aria-live="polite" hidden>
+        <div class="film-row">
+          <span class="film-pip" aria-hidden="true"></span>
+          <span id="filmTitle">胶片显影中</span>
+          <span class="film-count" id="filmCount">0 样本</span>
+        </div>
+        <div class="film-bar"><i id="filmProgress"></i></div>
+        <p class="film-note" id="filmNote">光正在慢慢写完这一帧 · Esc 或「出片」返回</p>
+      </div>
+
+      <div class="notice" id="notice" role="status" hidden></div>
+
+      <div class="loader" id="loader">
+        <div class="loader-aura" aria-hidden="true"></div>
+        <div class="loader-inner">
+          <div class="loader-seal" aria-hidden="true">秦</div>
+          <p class="loader-title">大秦梦核</p>
+          <p class="loader-sub">始皇喜羊羊御座</p>
+          <div class="loader-bar"><i id="loaderFill"></i></div>
+          <p class="loader-status" id="loaderStatus">研墨 · 筑殿 · 塑像</p>
+        </div>
+      </div>
+
+      <div class="error-panel" id="errorPanel" hidden>
+        <div class="error-seal" aria-hidden="true">憾</div>
+        <h2>殿门未启</h2>
+        <p id="errorText">此间梦境需要支持 WebGL 2 的浏览器与现代显卡。</p>
+      </div>
+
+      <noscript>
+        <div class="error-panel">
+          <h2>殿门未启</h2>
+          <p>请启用 JavaScript 后再入殿。</p>
+        </div>
+      </noscript>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
